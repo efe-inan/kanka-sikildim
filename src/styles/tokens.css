@@ -1,0 +1,48 @@
+:root {
+  /* Derin şişe mürekkebi masa rampası */
+  --bg-base: #0D1112;
+  --bg-surface: #141A1C;
+  --bg-elevated: #1C2427;
+  --bg-hover: #242E32;
+  --bg-scrim: rgba(7, 10, 11, 0.80);
+
+  /* Saç çizgisi sınırlar */
+  --border-hairline: rgba(244, 238, 226, 0.09);
+  --border-strong: rgba(244, 238, 226, 0.17);
+
+  /* Üç metin rolü */
+  --text-primary: #F4EEE2;
+  --text-secondary: #A4A9A6;
+  --text-muted: #6F7674;
+
+  /* Aktif kart / adisyon kâğıdı yüzeyi */
+  --paper-bg: #F6F0E4;
+  --paper-surface: #EAE1CE;
+  --paper-ink: #161819;
+  --paper-muted: #5F5B52;
+  --paper-rule: rgba(22, 24, 25, 0.14);
+
+  /* Ana vurgu + pirinç baskı vurgusu + sakin anlamsal renkler */
+  --accent: #E24D2E;
+  --accent-soft: rgba(226, 77, 46, 0.15);
+  --brass: #CFA95E;
+  --semantic-positive: #43B581;
+
+  /* Tipografi */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Köşe yuvarlaklıkları */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+
+  /* Gölgeler */
+  --shadow-paper: 0 20px 48px rgba(0, 0, 0, 0.45);
+  --shadow-sheet: 0 -12px 40px rgba(0, 0, 0, 0.55);
+
+  /* Tek geçiş eğrisi */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

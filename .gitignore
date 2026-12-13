@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vercel/
+.impeccable/
+*.tsbuildinfo
+.env
+.env.*
+.DS_Store
+Thumbs.db
+npm-debug.log*

@@ -1,0 +1,22 @@
+[
+  { "id": "idby-gt-01", "topic": "En çılgın gece dışarı çıkma anın" },
+  { "id": "idby-gt-02", "topic": "Tatilde başına gelen en beklenmedik olay" },
+  { "id": "idby-gt-03", "topic": "Sabaha karşı eve dönerken yaşadığın bir macera" },
+  { "id": "idby-gt-04", "topic": "Otel, pansiyon ya da kampta yaşadığın bir kriz" },
+  { "id": "idby-gt-05", "topic": "İçkili ya da uykusuzken girdiğin garip bir ortam" },
+  { "id": "idby-gt-06", "topic": "Uçak, tren veya otobüs yolculuğunda yaşadığın terslik" },
+  { "id": "idby-gt-07", "topic": "Gece kulübü veya barda güvenlik ya da barmen ile yaşanan olay" },
+  { "id": "idby-gt-08", "topic": "Yurt dışında ya da bilmediğin bir şehirde kaybolma hikayen" },
+  { "id": "idby-gt-09", "topic": "Bir arkadaş grubu tatilinde çıkan en komik kriz" },
+  { "id": "idby-gt-10", "topic": "Sarhoşken ertesi gün telefonunda bulduğun en garip şey" },
+  { "id": "idby-gt-11", "topic": "Festival veya konserde başına gelen unutulmaz olay" },
+  { "id": "idby-gt-12", "topic": "Plajda, denizde ya da havuzda yaşadığın aksilik" },
+  { "id": "idby-gt-13", "topic": "Tanımadığın bir grupla sabaha kadar takıldığın gece" },
+  { "id": "idby-gt-14", "topic": "Gümrükte, pasaportta veya otel resepsiyonunda yaşadığın gerilim" },
+  { "id": "idby-gt-15", "topic": "Taksicide ya da gece otobüsünde şoförle yaşadığın diyalog" },
+  { "id": "idby-gt-16", "topic": "Sarhoşken yemek söylediğin veya yaptığın en tuhaf gece mutfağı" },
+  { "id": "idby-gt-17", "topic": "Tatilde yanlış odaya, yanlış şezlonga ya da yanlış tura girmen" },
+  { "id": "idby-gt-18", "topic": "Arkadaşlarını gece yarısı kaybettiğin ve nasıl bulduğun" },
+  { "id": "idby-gt-19", "topic": "İlk kez gittiğin bir ülkede ya da şehirde kültür şoku yaşadığın an" },
+  { "id": "idby-gt-20", "topic": "Sabah uyanınca 'Ben buraya nasıl geldim?' dediğin bir gün" }
+]
