@@ -1,104 +1,83 @@
 :root {
-  /* Derin şişe mürekkebi masa rampası */
-  --bg-base: #0D1112;
-  --bg-surface: #141A1C;
-  --bg-elevated: #1C2427;
-  --bg-hover: #242E32;
-  --bg-scrim: rgba(7, 10, 11, 0.80);
+  /* Minimalist koyu (Obsidian / Graphite) masa paleti */
+  --bg-base: #0F1012;
+  --bg-surface: #16181C;
+  --bg-elevated: #1F2228;
+  --bg-hover: #282C33;
+  --bg-scrim: rgba(9, 10, 12, 0.78);
 
   /* Saç çizgisi sınırlar */
-  --border-hairline: rgba(244, 238, 226, 0.09);
-  --border-strong: rgba(244, 238, 226, 0.17);
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
 
   /* Üç metin rolü */
-  --text-primary: #F4EEE2;
-  --text-secondary: #A4A9A6;
-  --text-muted: #6F7674;
+  --text-primary: #F3F3F1;
+  --text-secondary: #A1A4AC;
+  --text-muted: #6C707A;
 
-  /* Aktif kart / adisyon kâğıdı yüzeyi */
-  --paper-bg: #F6F0E4;
-  --paper-surface: #EAE1CE;
-  --paper-ink: #161819;
-  --paper-muted: #5F5B52;
-  --paper-rule: rgba(22, 24, 25, 0.14);
+  /* Aktif kart yüzeyi (sıcak beyaz mat kâğıt) */
+  --paper-bg: #FAFAF8;
+  --paper-surface: #F0EFEA;
+  --paper-ink: #141517;
+  --paper-muted: #6E6D68;
+  --paper-rule: rgba(20, 21, 23, 0.10);
 
-  /* Ana vurgu + pirinç baskı vurgusu + sakin anlamsal renkler */
-  --accent: #E24D2E;
-  --accent-soft: rgba(226, 77, 46, 0.15);
-  --brass: #CFA95E;
-  --semantic-positive: #43B581;
+  /* Ana vurgu + nötr taş ikincil etiket + anlamsal renkler */
+  --accent: #DC4A2D;
+  --accent-soft: rgba(220, 74, 45, 0.12);
+  --brass: #A6A9B0;
+  --semantic-positive: #34A876;
 
   /* Tipografi */
   --font-display: 'Fraunces', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Köşe yuvarlaklıkları */
+  /* Köşeler & derinlik */
   --radius-xs: 6px;
   --radius-sm: 10px;
   --radius-md: 14px;
-  --radius-lg: 18px;
+  --radius-lg: 20px;
+  --shadow-paper: 0 20px 50px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.18);
+  --shadow-sheet: 0 -10px 40px rgba(0, 0, 0, 0.50);
 
-  /* Gölgeler */
-  --shadow-paper: 0 20px 48px rgba(0, 0, 0, 0.45);
-  --shadow-sheet: 0 -12px 40px rgba(0, 0, 0, 0.55);
-
-  /* Tek geçiş eğrisi */
+  /* Hareket */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Tema 2: Bordo Meyhane */
+/* Tema 2: Bordo (Mat koyu şarap) */
 :root[data-theme='bordeaux'] {
-  --bg-base: #150C0E;
-  --bg-surface: #1F1215;
-  --bg-elevated: #2A181C;
-  --bg-hover: #352025;
-  --bg-scrim: rgba(12, 6, 8, 0.82);
-
-  --border-hairline: rgba(248, 241, 229, 0.10);
-  --border-strong: rgba(248, 241, 229, 0.19);
-
-  --text-primary: #F8F1E5;
-  --text-secondary: #BAACA6;
-  --text-muted: #84746F;
-
-  --paper-bg: #F8F1E5;
-  --paper-surface: #ECE1D0;
-  --paper-ink: #191214;
-  --paper-muted: #655753;
-  --paper-rule: rgba(25, 18, 20, 0.14);
-
-  --accent: #E54834;
-  --accent-soft: rgba(229, 72, 52, 0.17);
-  --brass: #E0B86A;
+  --bg-base: #151012;
+  --bg-surface: #1D1619;
+  --bg-elevated: #271E22;
+  --bg-hover: #31262B;
+  --bg-scrim: rgba(12, 8, 10, 0.80);
+  --border-hairline: rgba(255, 240, 244, 0.08);
+  --border-strong: rgba(255, 240, 244, 0.14);
+  --text-primary: #F5F1F2;
+  --text-secondary: #B4A3A8;
+  --text-muted: #7C6B70;
+  --brass: #B7A5AA;
 }
 
-/* Tema 3: Gündüz Kâğıt */
+/* Tema 3: Açık (Galeri beyazı) */
 :root[data-theme='daylight'] {
-  --bg-base: #EFE9DD;
-  --bg-surface: #E6DEC9;
-  --bg-elevated: #DDD3BC;
-  --bg-hover: #D3C7AC;
-  --bg-scrim: rgba(22, 20, 17, 0.58);
-
-  --border-hairline: rgba(24, 22, 19, 0.11);
-  --border-strong: rgba(24, 22, 19, 0.22);
-
-  --text-primary: #171614;
-  --text-secondary: #4D4840;
-  --text-muted: #706A5F;
-
-  --paper-bg: #FCF9F2;
-  --paper-surface: #F0E9DA;
-  --paper-ink: #171614;
-  --paper-muted: #5C5549;
-  --paper-rule: rgba(23, 22, 20, 0.14);
-
-  --accent: #C93A1E;
-  --accent-soft: rgba(201, 58, 30, 0.14);
-  --brass: #9A6B1F;
-  --semantic-positive: #15803D;
-
-  --shadow-paper: 0 18px 40px rgba(24, 20, 14, 0.14);
-  --shadow-sheet: 0 -10px 32px rgba(24, 20, 14, 0.16);
+  --bg-base: #F5F4F0;
+  --bg-surface: #ECEAE4;
+  --bg-elevated: #FFFFFF;
+  --bg-hover: #E2DFD7;
+  --bg-scrim: rgba(17, 18, 20, 0.38);
+  --border-hairline: rgba(20, 21, 23, 0.08);
+  --border-strong: rgba(20, 21, 23, 0.15);
+  --text-primary: #141517;
+  --text-secondary: #5B5D63;
+  --text-muted: #86888E;
+  --paper-bg: #FFFFFF;
+  --paper-surface: #F2F0EB;
+  --paper-ink: #141517;
+  --paper-muted: #6E6D68;
+  --paper-rule: rgba(20, 21, 23, 0.10);
+  --brass: #605D56;
+  --shadow-paper: 0 14px 36px rgba(20, 21, 23, 0.09), 0 1px 4px rgba(20, 21, 23, 0.06);
+  --shadow-sheet: 0 -8px 30px rgba(20, 21, 23, 0.14);
 }

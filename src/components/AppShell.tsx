@@ -5,9 +5,9 @@ import { unlockAudioContext } from '../lib/feedback';
 import type { TableTheme } from '../types/game';
 
 const THEME_META_COLOR: Record<TableTheme, string> = {
-  club: '#0D1112',
-  bordeaux: '#150C0E',
-  daylight: '#EFE9DD',
+  club: '#0F1012',
+  bordeaux: '#151012',
+  daylight: '#F5F4F0',
 };
 
 export function AppShell({ children }: { children: ReactNode }) {

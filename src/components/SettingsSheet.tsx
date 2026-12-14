@@ -19,9 +19,9 @@ const PENALTY_OPTIONS: { value: PenaltyMode; label: string; hint: string }[] = [
 ];
 
 const THEME_OPTIONS: { value: TableTheme; label: string; swatch: string }[] = [
-  { value: 'club', label: 'Kulüp', swatch: '#0D1112' },
-  { value: 'bordeaux', label: 'Meyhane', swatch: '#2A181C' },
-  { value: 'daylight', label: 'Gündüz', swatch: '#EFE9DD' },
+  { value: 'club', label: 'Koyu', swatch: '#0F1012' },
+  { value: 'bordeaux', label: 'Bordo', swatch: '#1D1619' },
+  { value: 'daylight', label: 'Açık', swatch: '#F5F4F0' },
 ];
 
 export function SettingsSheet() {
@@ -141,7 +141,7 @@ export function SettingsSheet() {
                     >
                       <span
                         aria-hidden="true"
-                        className="h-3 w-3 rounded-full border border-white/25"
+                        className="h-3 w-3 rounded-full border border-[var(--border-strong)]"
                         style={{ backgroundColor: option.swatch }}
                       />
                       <span>{option.label}</span>

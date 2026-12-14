@@ -51,85 +51,43 @@ export function HomePage() {
 
   return (
     <div className="relative z-10 flex min-h-dvh flex-col lg:grid lg:grid-cols-12">
-      {/* SOL PANEL: Geometrik kulüp masası + baskı şeridi + yelpaze deste + masa kontrolleri */}
+      {/* SOL PANEL: Sade mat yan panel + tek minimalist önizleme kartı + masa kontrolleri */}
       <header className="surface-table border-b border-[var(--border-hairline)] px-5 pt-7 pb-6 lg:col-span-5 lg:sticky lg:top-0 lg:flex lg:min-h-dvh lg:flex-col lg:justify-between lg:border-b-0 lg:border-r lg:px-10 lg:py-12">
-        <div className="flex items-start justify-between gap-4 lg:block">
-          <div>
-            <div className="mb-2.5 flex items-center gap-2 font-mono-label text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--brass)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--brass)]" aria-hidden="true" />
-              <span>MASA BASKISI · 7 OYUN</span>
-            </div>
-            <h1 className="font-display text-[36px] leading-[1.03] font-medium tracking-[-0.025em] text-[var(--text-primary)] sm:text-[46px]">
-              Kanka Sıkıldım
-            </h1>
-            <p className="mt-3 max-w-[32ch] text-sm leading-relaxed text-[var(--text-secondary)]">
-              Tek telefondan, masadaki herkesle oynanan yedi parti oyunu.
-            </p>
-          </div>
-
-          {/* Mobil kompakt 3 kartlı mini yelpaze */}
-          <div className="relative mt-1 flex h-14 w-18 shrink-0 items-center justify-center lg:hidden" aria-hidden="true">
-            <div className="card-frame-casus absolute h-12 w-9 -translate-x-3.5 -rotate-15 rounded-[7px] p-1 shadow-md ring-1 ring-[var(--brass)]/25">
-              <div className="h-full w-full rounded-[4px] bg-[var(--paper-bg)]" />
-            </div>
-            <div className="card-frame-yasak absolute h-12 w-9 translate-x-3.5 rotate-15 rounded-[7px] p-1 shadow-md ring-1 ring-[var(--brass)]/25">
-              <div className="h-full w-full rounded-[4px] bg-[var(--paper-bg)]" />
-            </div>
-            <div className="card-frame-kim relative h-12 w-9 rounded-[7px] p-1 shadow-lg ring-1 ring-[var(--brass)]/40">
-              <div className="flex h-full w-full items-center justify-center rounded-[4px] bg-[var(--paper-bg)] font-mono-label text-[8px] font-semibold text-[var(--paper-ink)]/70">
-                01
-              </div>
-            </div>
-          </div>
+        <div>
+          <p className="mb-2.5 font-mono-label text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">
+            7 PARTİ OYUNU
+          </p>
+          <h1 className="font-display text-[36px] leading-[1.03] font-medium tracking-[-0.025em] text-[var(--text-primary)] sm:text-[46px]">
+            Kanka Sıkıldım
+          </h1>
+          <p className="mt-3 max-w-[32ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+            Tek telefondan, masadaki herkesle oynanan yedi parti oyunu.
+          </p>
         </div>
 
-        {/* Masaüstü Yelpaze Kart Destesi Önizlemesi */}
+        {/* Masaüstü Tek Sade Kart Önizlemesi */}
         <div className="my-8 hidden lg:flex lg:items-center lg:justify-center" aria-hidden="true">
-          <div className="relative h-56 w-68">
-            {/* Sol arka kart */}
-            <div className="card-frame-kim absolute left-2 top-5 h-44 w-32 -rotate-12 rounded-[14px] p-2 shadow-[0_18px_36px_rgba(0,0,0,0.52)] ring-1 ring-[var(--brass)]/20 transition-transform duration-300">
-              <div className="flex h-full w-full flex-col justify-between rounded-[9px] bg-[var(--paper-bg)] p-2.5 text-[var(--paper-ink)]">
-                <span className="font-mono-label text-[9px] font-semibold leading-none text-[var(--paper-ink)]/45">01 ◆</span>
-                <span className="font-display text-xs leading-tight font-medium">Kim daha olasıdır?</span>
-                <span className="rotate-180 text-left font-mono-label text-[9px] font-semibold leading-none text-[var(--paper-ink)]/45">01 ◆</span>
-              </div>
+          <div className="w-64 overflow-hidden rounded-[20px] bg-[var(--paper-bg)] text-[var(--paper-ink)] ring-1 ring-black/8 shadow-[var(--shadow-paper)] transition-all duration-300">
+            <div className={`h-1.5 w-full transition-colors duration-300 ${FRAME_CLASS[featuredVariant]}`} />
+            <div className="flex items-center justify-between px-5 pt-4 font-mono-label text-[10px] text-[var(--paper-muted)]">
+              <span>{featuredGame.categories.length} DESTE</span>
+              <span className="opacity-70">{featuredGame.number}</span>
             </div>
-
-            {/* Sağ arka kart */}
-            <div className="card-frame-casus absolute right-2 top-5 h-44 w-32 rotate-12 rounded-[14px] p-2 shadow-[0_18px_36px_rgba(0,0,0,0.52)] ring-1 ring-[var(--brass)]/20 transition-transform duration-300">
-              <div className="flex h-full w-full flex-col justify-between rounded-[9px] bg-[var(--paper-bg)] p-2.5 text-[var(--paper-ink)]">
-                <span className="font-mono-label text-[9px] font-semibold leading-none text-[var(--paper-ink)]/45">03 ◆</span>
-                <span className="font-display text-xs leading-tight font-medium">Aranızda casus var</span>
-                <span className="rotate-180 text-left font-mono-label text-[9px] font-semibold leading-none text-[var(--paper-ink)]/45">03 ◆</span>
+            <div className="px-5 pt-5 pb-6 text-center">
+              <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-[11px] bg-[var(--paper-surface)] text-[var(--paper-ink)]">
+                <GameIcon gameId={featuredGame.id} size={18} />
               </div>
+              <p className="font-display text-[19px] leading-snug font-medium tracking-[-0.015em]">
+                {featuredGame.title}
+              </p>
+              <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--paper-muted)]">
+                {featuredGame.shortDesc}
+              </p>
             </div>
-
-            {/* Ortadaki öne çıkan kart (hover edilen oyuna göre değişir) */}
-            <div
-              className={`absolute left-1/2 top-1 h-48 w-36 -translate-x-1/2 rounded-[16px] p-2.5 shadow-[0_24px_48px_rgba(0,0,0,0.68)] ring-1 ring-[var(--brass)]/35 transition-all duration-300 ${FRAME_CLASS[featuredVariant]}`}
-            >
-              <div className="relative flex h-full w-full flex-col justify-between rounded-[10px] bg-[var(--paper-bg)] p-3 text-[var(--paper-ink)] ring-1 ring-inset ring-[var(--paper-ink)]/12">
-                <div className="flex items-center justify-between font-mono-label text-[9px] text-[var(--paper-muted)]">
-                  <span>{featuredGame.number} ◆</span>
-                  <span>{featuredGame.categories.length} DESTE</span>
-                </div>
-                <div className="text-center">
-                  <div className="mx-auto mb-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-[var(--paper-surface)] text-[var(--paper-ink)] ring-1 ring-[var(--paper-ink)]/10">
-                    <GameIcon gameId={featuredGame.id} size={15} />
-                  </div>
-                  <p className="font-display text-sm leading-tight font-medium">
-                    {featuredGame.title}
-                  </p>
-                </div>
-                <div className="flex items-center justify-between border-t border-dashed border-[var(--paper-rule)] pt-1.5 font-mono-label text-[9px] text-[var(--paper-muted)]">
-                  <span className="tabular-nums">
-                    {featuredGame.maxPlayers
-                      ? `${featuredGame.minPlayers}–${featuredGame.maxPlayers} kişi`
-                      : `${featuredGame.minPlayers}+ kişi`}
-                  </span>
-                  <span className="rotate-180">{featuredGame.number} ◆</span>
-                </div>
-              </div>
+            <div className="border-t border-[var(--paper-rule)] px-5 py-2.5 text-center font-mono-label text-[10px] text-[var(--paper-muted)] tabular-nums">
+              {featuredGame.maxPlayers
+                ? `${featuredGame.minPlayers}–${featuredGame.maxPlayers} kişi`
+                : `${featuredGame.minPlayers}+ kişi`}
             </div>
           </div>
         </div>
@@ -184,7 +142,7 @@ export function HomePage() {
         </div>
       </header>
 
-      {/* SAĞ PANEL: Minyatür Desenli Kart Kapaklı 5 Oyun Menüsü */}
+      {/* SAĞ PANEL: Minimalist 7 Oyun Menüsü */}
       <main className="flex-1 px-5 pt-4 pb-24 lg:col-span-7 lg:flex lg:flex-col lg:justify-center lg:px-14 lg:py-12">
         <div className="mx-auto mb-3 flex w-full max-w-2xl items-center justify-between gap-3">
           <span className="font-mono-label text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">
@@ -193,7 +151,7 @@ export function HomePage() {
           <button
             type="button"
             onClick={pickRandomGame}
-            className="tactile inline-flex h-9 items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--brass)]/35 bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--brass)] hover:bg-[var(--bg-elevated)]"
+            className="tactile inline-flex h-9 items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
           >
             <DiceIcon size={15} />
             <span>Kararsızım, oyun seç</span>
@@ -218,24 +176,16 @@ export function HomePage() {
                 className="tactile group flex items-center justify-between gap-4 py-4.5 transition-colors hover:bg-[var(--bg-surface)]/80 lg:px-4 lg:-mx-4 lg:rounded-[var(--radius-sm)]"
               >
                 <div className="flex items-center gap-4 min-w-0">
-                  {/* İki kartlı mini deste ikonu */}
-                  <div className="relative h-15 w-11 shrink-0">
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 translate-x-1 translate-y-0.5 rotate-[6deg] rounded-[9px] border border-[var(--brass)]/20 bg-[#1B2326] transition-transform duration-200 group-hover:rotate-[10deg] group-hover:translate-x-1.5"
-                    />
-                    <div
-                      className={`relative flex h-full w-full items-center justify-center rounded-[9px] p-1 shadow-[0_8px_18px_rgba(0,0,0,0.45)] ring-1 ring-[var(--brass)]/25 transition-transform duration-200 group-hover:-rotate-3 group-hover:-translate-y-0.5 ${FRAME_CLASS[variant]}`}
-                    >
-                      <div className="flex h-full w-full items-center justify-center rounded-[5px] bg-[var(--paper-bg)] text-[var(--paper-ink)]">
-                        <GameIcon gameId={game.id} size={17} />
-                      </div>
-                    </div>
+                  {/* Sade mat ikon kutusu */}
+                  <div
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] text-white shadow-sm transition-transform duration-200 group-hover:scale-[1.03] ${FRAME_CLASS[variant]}`}
+                  >
+                    <GameIcon gameId={game.id} size={18} />
                   </div>
 
                   <div className="min-w-0">
                     <div className="flex items-baseline gap-2">
-                      <span className="font-mono-label text-[11px] font-semibold text-[var(--brass)]">
+                      <span className="font-mono-label text-[11px] font-medium text-[var(--text-muted)]">
                         {game.number}
                       </span>
                       <h2 className="font-display text-[20px] leading-snug font-medium tracking-[-0.015em] text-[var(--text-primary)] sm:text-[22px]">
@@ -259,7 +209,7 @@ export function HomePage() {
                   </div>
                   <ArrowRightIcon
                     size={16}
-                    className="text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--brass)]"
+                    className="text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--text-primary)]"
                   />
                 </div>
               </Link>
@@ -284,7 +234,7 @@ export function HomePage() {
           >
             <UsersIcon size={16} className="text-[var(--text-secondary)]" />
             <span>Oyuncular</span>
-            <span className="font-mono-label text-[var(--brass)]">{players.length}</span>
+            <span className="font-mono-label text-[var(--text-secondary)]">{players.length}</span>
           </button>
 
           <button

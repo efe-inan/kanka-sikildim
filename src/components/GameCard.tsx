@@ -65,81 +65,46 @@ export function GameCard({
   children,
 }: GameCardProps) {
   const frameClass = FRAME_CLASS[variant];
-  const cornerCode = VARIANT_CODE[variant];
+  const code = VARIANT_CODE[variant];
 
   return (
-    <div className="relative mx-auto w-full">
-      {/* Alt deste kartları: şişe mürekkebi & pirinç kenarlı deste yığını */}
+    <div className="relative">
       {showDeckStack && (
-        <>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 translate-y-2.5 rotate-[1.8deg] rounded-[20px] border border-[var(--brass)]/20 bg-[#161D20] shadow-lg"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 translate-y-1.5 -rotate-[1.4deg] rounded-[20px] border border-[var(--brass)]/25 bg-[#1E262A] shadow-md"
-          />
-        </>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-4 -bottom-2 top-3 rounded-[20px] border border-[var(--border-hairline)] bg-[var(--paper-surface)] opacity-45"
+        />
       )}
 
-      {/* Üstteki geometrik desen çerçeveli kulüp kartı */}
       <motion.div
         key={cardKey}
-        initial={cardKey !== undefined ? { opacity: 0.4, y: 12, rotate: -0.8 } : false}
-        animate={{ opacity: 1, y: 0, rotate: 0 }}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-        className={`relative rounded-[20px] p-3.5 sm:p-4 shadow-[0_24px_50px_rgba(0,0,0,0.58)] ring-1 ring-white/12 ${frameClass}`}
+        className="relative overflow-hidden rounded-[20px] bg-[var(--paper-bg)] text-[var(--paper-ink)] ring-1 ring-black/8 shadow-[var(--shadow-paper)]"
       >
-        <div className="relative overflow-hidden rounded-[14px] bg-[var(--paper-bg)] px-5 py-6 text-[var(--paper-ink)] ring-1 ring-inset ring-[var(--paper-ink)]/14">
-          {/* İnce iç baskı çerçevesi */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-2 rounded-[10px] border border-[var(--paper-ink)]/10"
-          />
+        <div className={`h-1.5 w-full ${frameClass}`} aria-hidden="true" />
 
-          {/* Bilet koçanı yan çentikleri */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 -left-2 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-[#131718] ring-1 ring-inset ring-black/20"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 -right-2 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-[#131718] ring-1 ring-inset ring-black/20"
-          />
-
-          {/* Sol üst ve ters sağ alt oyun kartı köşe indeksleri */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-3 left-3.5 flex items-center gap-1 font-mono-label text-[10px] font-semibold leading-none tracking-tight text-[var(--paper-ink)]/45"
-          >
-            <span>{cornerCode}</span>
-            <span className="text-[7px]">◆</span>
-          </div>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute right-3.5 bottom-3 flex rotate-180 items-center gap-1 font-mono-label text-[10px] font-semibold leading-none tracking-tight text-[var(--paper-ink)]/45"
-          >
-            <span>{cornerCode}</span>
-            <span className="text-[7px]">◆</span>
-          </div>
-
-          {categoryLabel && (
-            <div className="relative z-10 mb-3.5 text-center">
-              <span className="inline-flex items-center rounded-full border border-[var(--paper-ink)]/16 bg-[var(--paper-surface)] px-2.5 py-0.5 font-mono-label text-[10px] font-medium tracking-wide text-[var(--paper-ink)]/75">
-                {categoryLabel}
-              </span>
-            </div>
+        <div className="flex items-center justify-between gap-3 px-6 pt-5">
+          {categoryLabel ? (
+            <span className="truncate text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--paper-muted)]">
+              {categoryLabel}
+            </span>
+          ) : (
+            <span />
           )}
-
-          <div className="relative z-10">{children}</div>
-
-          {footerLabel && (
-            <div className="relative z-10 mt-4 border-t border-dashed border-[var(--paper-rule)] pt-2.5 text-center font-mono-label text-[10.5px] font-medium tracking-wide text-[var(--paper-muted)]">
-              {footerLabel}
-            </div>
-          )}
+          <span className="font-mono-label shrink-0 text-[11px] text-[var(--paper-muted)] opacity-70">
+            {code}
+          </span>
         </div>
+
+        <div className="px-6 pt-4 pb-6">{children}</div>
+
+        {footerLabel && (
+          <div className="border-t border-[var(--paper-rule)] px-6 py-3 text-center text-[11px] font-medium text-[var(--paper-muted)]">
+            {footerLabel}
+          </div>
+        )}
       </motion.div>
     </div>
   );
