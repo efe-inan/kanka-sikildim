@@ -5,7 +5,8 @@ import paraIs from './para-is.json';
 import utancVerici from './utanc-verici.json';
 import gizliSirlar from './gizli-sirlar.json';
 import nsfw from './nsfw.json';
-import { collectCategoryItems } from '../collectCategoryItems';
+import { collectCategoryItems, collectCustomDeckCards } from '../collectCategoryItems';
+import type { CustomDeck } from '../../types/game';
 
 interface RawQuestion {
   id: string;
@@ -40,6 +41,16 @@ export const KIM_DAHA_OLASIDIR_TITLES: string[] = [
   'İtiraf Makinesi',
 ];
 
-export function getKimDahaOlasidirItems(categoryIds: string[]): KimDahaOlasidirItem[] {
-  return collectCategoryItems('kim-daha-olasidir', DATA_BY_CATEGORY, categoryIds);
+export function getKimDahaOlasidirItems(
+  categoryIds: string[],
+  customDecks: CustomDeck[] = []
+): KimDahaOlasidirItem[] {
+  const base = collectCategoryItems('kim-daha-olasidir', DATA_BY_CATEGORY, categoryIds);
+  const custom = collectCustomDeckCards(customDecks, categoryIds).map(({ card, deck }) => ({
+    id: card.id,
+    text: card.primary,
+    categoryId: deck.id,
+    categoryName: deck.name,
+  }));
+  return [...base, ...custom];
 }

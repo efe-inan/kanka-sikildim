@@ -21,8 +21,12 @@ export function IkiDogruBirYalanGame({
   selectedCategoryIds,
   onBackToCategories,
 }: GameProps) {
-  const { settings, openPenalty } = useApp();
-  const pool = useMemo(() => getIkiDogruBirYalanItems(selectedCategoryIds), [selectedCategoryIds]);
+  const { settings, openPenalty, getCustomDecksForGame } = useApp();
+  const customDecks = getCustomDecksForGame('iki-dogru-bir-yalan');
+  const pool = useMemo(
+    () => getIkiDogruBirYalanItems(selectedCategoryIds, customDecks),
+    [selectedCategoryIds, customDecks]
+  );
   const deck = useDeck(pool, 'iki-dogru-bir-yalan');
 
   const [phase, setPhase] = useState<Phase>('tell');

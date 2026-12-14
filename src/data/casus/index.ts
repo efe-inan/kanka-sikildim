@@ -5,7 +5,8 @@ import garipUtancDurumlar from './garip-utanc-durumlar.json';
 import iliskiAnlari from './iliski-anlari.json';
 import tuhafMeslekler from './tuhaf-meslekler.json';
 import nsfw from './nsfw.json';
-import { collectCategoryItems } from '../collectCategoryItems';
+import { collectCategoryItems, collectCustomDeckCards } from '../collectCategoryItems';
+import type { CustomDeck } from '../../types/game';
 
 interface RawLocation {
   id: string;
@@ -27,6 +28,16 @@ const DATA_BY_CATEGORY: Record<string, RawLocation[]> = {
   nsfw,
 };
 
-export function getCasusItems(categoryIds: string[]): CasusItem[] {
-  return collectCategoryItems('casus', DATA_BY_CATEGORY, categoryIds);
+export function getCasusItems(
+  categoryIds: string[],
+  customDecks: CustomDeck[] = []
+): CasusItem[] {
+  const base = collectCategoryItems('casus', DATA_BY_CATEGORY, categoryIds);
+  const custom = collectCustomDeckCards(customDecks, categoryIds).map(({ card, deck }) => ({
+    id: card.id,
+    location: card.primary,
+    categoryId: deck.id,
+    categoryName: deck.name,
+  }));
+  return [...base, ...custom];
 }

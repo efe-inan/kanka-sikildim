@@ -49,7 +49,7 @@ export function PlayersSheet() {
                 <h2 id="players-sheet-title" className="font-display text-xl font-medium text-[var(--text-primary)]">
                   Oyuncular
                 </h2>
-                <p className="text-xs text-[var(--text-muted)]">Beş oyunda da ortak kullanılır</p>
+                <p className="text-xs text-[var(--text-muted)]">Tüm oyunlarda ortak kullanılır</p>
               </div>
               <button
                 type="button"

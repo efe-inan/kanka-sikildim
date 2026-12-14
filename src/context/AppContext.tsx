@@ -6,13 +6,23 @@ import { playReceiptFeedback, playTapFeedback } from '../lib/feedback';
 import {
   type CategorySelectionMap,
   loadCategorySelections,
+  loadCustomDecks,
   loadPlayers,
   loadSettings,
   saveCategorySelections,
+  saveCustomDecks,
   savePlayers,
   saveSettings,
 } from '../lib/storage';
-import type { AppSettings, GameId, PenaltyCard, PenaltyPayload, Player } from '../types/game';
+import type {
+  AppSettings,
+  CustomCard,
+  CustomDeck,
+  GameId,
+  PenaltyCard,
+  PenaltyPayload,
+  Player,
+} from '../types/game';
 
 const PENALTY_CARDS = penaltiesData as PenaltyCard[];
 
@@ -21,10 +31,17 @@ interface AppContextValue {
   addPlayer: (rawName: string) => { ok: boolean; error?: string };
   updatePlayer: (id: string, rawName: string) => { ok: boolean; error?: string };
   removePlayer: (id: string) => void;
+  movePlayer: (id: string, direction: 'up' | 'down') => void;
   settings: AppSettings;
   updateSettings: (patch: Partial<AppSettings>) => void;
   getSelectedCategories: (gameId: GameId) => string[];
   setSelectedCategories: (gameId: GameId, categoryIds: string[]) => void;
+  customDecks: CustomDeck[];
+  getCustomDecksForGame: (gameId: GameId) => CustomDeck[];
+  createCustomDeck: (gameId: GameId, rawName: string) => { ok: boolean; deck?: CustomDeck; error?: string };
+  deleteCustomDeck: (deckId: string) => void;
+  addCustomCard: (deckId: string, card: Omit<CustomCard, 'id'>) => { ok: boolean; error?: string };
+  removeCustomCard: (deckId: string, cardId: string) => void;
   activePenalty: PenaltyPayload | null;
   openPenalty: (targetName?: string, forceSober?: boolean) => void;
   switchPenaltyToSoberCard: () => void;
@@ -63,6 +80,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
   const [categoryMap, setCategoryMap] = useState<CategorySelectionMap>(() => loadCategorySelections());
+  const [customDecks, setCustomDecks] = useState<CustomDeck[]>(() => loadCustomDecks());
+  const customDecksRef = useRef<CustomDeck[]>(customDecks);
+  customDecksRef.current = customDecks;
   const [activePenalty, setActivePenalty] = useState<PenaltyPayload | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [playersSheetOpen, setPlayersSheetOpen] = useState(false);
@@ -147,6 +167,23 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [settings.soundEnabled, settings.vibrationEnabled]
   );
 
+  const movePlayer = useCallback(
+    (id: string, direction: 'up' | 'down') => {
+      const current = playersRef.current;
+      const idx = current.findIndex((p) => p.id === id);
+      if (idx < 0) return;
+      const targetIdx = direction === 'up' ? idx - 1 : idx + 1;
+      if (targetIdx < 0 || targetIdx >= current.length) return;
+      const next = [...current];
+      [next[idx], next[targetIdx]] = [next[targetIdx], next[idx]];
+      playersRef.current = next;
+      setPlayers(next);
+      savePlayers(next);
+      playTapFeedback(settings.soundEnabled, settings.vibrationEnabled);
+    },
+    [settings.soundEnabled, settings.vibrationEnabled]
+  );
+
   const updateSettings = useCallback((patch: Partial<AppSettings>) => {
     setSettings((prev) => {
       const next = { ...prev, ...patch };
@@ -154,6 +191,147 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       return next;
     });
   }, []);
+
+  const customDecksByGame = useMemo(() => {
+    const map = {} as Record<GameId, CustomDeck[]>;
+    for (const game of GAMES) {
+      map[game.id] = customDecks.filter((d) => d.gameId === game.id);
+    }
+    return map;
+  }, [customDecks]);
+
+  const getCustomDecksForGame = useCallback(
+    (gameId: GameId): CustomDeck[] => customDecksByGame[gameId] ?? [],
+    [customDecksByGame]
+  );
+
+  const createCustomDeck = useCallback(
+    (gameId: GameId, rawName: string) => {
+      const trimmed = rawName.trim();
+      if (!trimmed) {
+        return { ok: false, error: 'Deste adı boş kalamaz.' };
+      }
+      if (trimmed.length > 28) {
+        return { ok: false, error: 'Deste adı en fazla 28 karakter olsun.' };
+      }
+      const normalized = normalizeTr(trimmed);
+      const current = customDecksRef.current;
+      if (current.some((d) => d.gameId === gameId && normalizeTr(d.name) === normalized)) {
+        return { ok: false, error: 'Bu oyunda aynı isimde deste zaten var.' };
+      }
+      const deck: CustomDeck = {
+        id: `custom-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+        gameId,
+        name: trimmed,
+        cards: [],
+      };
+      const next = [...current, deck];
+      customDecksRef.current = next;
+      setCustomDecks(next);
+      saveCustomDecks(next);
+      playTapFeedback(settings.soundEnabled, settings.vibrationEnabled);
+      return { ok: true, deck };
+    },
+    [settings.soundEnabled, settings.vibrationEnabled]
+  );
+
+  const deleteCustomDeck = useCallback(
+    (deckId: string) => {
+      const current = customDecksRef.current;
+      const target = current.find((d) => d.id === deckId);
+      const next = current.filter((d) => d.id !== deckId);
+      customDecksRef.current = next;
+      setCustomDecks(next);
+      saveCustomDecks(next);
+      if (target) {
+        setCategoryMap((prev) => {
+          const existing = prev[target.gameId];
+          if (!existing || !existing.includes(deckId)) return prev;
+          const nextMap = { ...prev, [target.gameId]: existing.filter((id) => id !== deckId) };
+          saveCategorySelections(nextMap);
+          return nextMap;
+        });
+      }
+      playTapFeedback(settings.soundEnabled, settings.vibrationEnabled);
+    },
+    [settings.soundEnabled, settings.vibrationEnabled]
+  );
+
+  const addCustomCard = useCallback(
+    (deckId: string, card: Omit<CustomCard, 'id'>) => {
+      const current = customDecksRef.current;
+      const targetDeck = current.find((d) => d.id === deckId);
+      if (!targetDeck) {
+        return { ok: false, error: 'Deste bulunamadı.' };
+      }
+      const primary = card.primary.trim();
+      if (!primary) {
+        return { ok: false, error: 'Kart içeriği boş olamaz.' };
+      }
+      const secondary = card.secondary?.trim();
+      if (targetDeck.gameId === 'yakin-kelime') {
+        if (!secondary) {
+          return { ok: false, error: 'Yakın kelime boş olamaz.' };
+        }
+        if (normalizeTr(secondary) === normalizeTr(primary)) {
+          return { ok: false, error: 'İki kelime birbirinden farklı olmalı.' };
+        }
+      }
+      let cleanedForbidden: string[] | undefined;
+      if (card.forbidden) {
+        cleanedForbidden = card.forbidden.map((w) => w.trim()).filter(Boolean);
+        if (cleanedForbidden.length !== 5) {
+          return { ok: false, error: 'Tam 5 yasak kelime yazmalısın.' };
+        }
+        const fNorms = new Set(cleanedForbidden.map((w) => normalizeTr(w)));
+        if (fNorms.size !== 5) {
+          return { ok: false, error: 'Yasak kelimeler birbirinden farklı olmalı.' };
+        }
+        if (fNorms.has(normalizeTr(primary))) {
+          return { ok: false, error: 'Ana kelime yasak kelimelerde geçemez.' };
+        }
+      }
+      const nextCard: CustomCard = {
+        id: `cc-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+        primary,
+        ...(secondary ? { secondary } : {}),
+        ...(cleanedForbidden ? { forbidden: cleanedForbidden } : {}),
+      };
+      const next = current.map((d) =>
+        d.id === deckId ? { ...d, cards: [...d.cards, nextCard] } : d
+      );
+      customDecksRef.current = next;
+      setCustomDecks(next);
+      saveCustomDecks(next);
+      playTapFeedback(settings.soundEnabled, settings.vibrationEnabled);
+      return { ok: true };
+    },
+    [settings.soundEnabled, settings.vibrationEnabled]
+  );
+
+  const removeCustomCard = useCallback(
+    (deckId: string, cardId: string) => {
+      const current = customDecksRef.current;
+      const targetDeck = current.find((d) => d.id === deckId);
+      const next = current.map((d) =>
+        d.id === deckId ? { ...d, cards: d.cards.filter((c) => c.id !== cardId) } : d
+      );
+      customDecksRef.current = next;
+      setCustomDecks(next);
+      saveCustomDecks(next);
+      if (targetDeck && targetDeck.cards.length <= 1) {
+        setCategoryMap((prev) => {
+          const existing = prev[targetDeck.gameId];
+          if (!existing || !existing.includes(deckId)) return prev;
+          const nextMap = { ...prev, [targetDeck.gameId]: existing.filter((id) => id !== deckId) };
+          saveCategorySelections(nextMap);
+          return nextMap;
+        });
+      }
+      playTapFeedback(settings.soundEnabled, settings.vibrationEnabled);
+    },
+    [settings.soundEnabled, settings.vibrationEnabled]
+  );
 
   const selectedCategoriesByGame = useMemo(() => {
     const map = {} as Record<GameId, string[]>;
@@ -163,11 +341,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         map[game.id] = [];
         continue;
       }
-      const validIds = new Set(GAMES_BY_ID[game.id].categories.map((c) => c.id));
+      const validIds = new Set([
+        ...GAMES_BY_ID[game.id].categories.map((c) => c.id),
+        ...customDecks
+          .filter((d) => d.gameId === game.id && d.cards.length > 0)
+          .map((d) => d.id),
+      ]);
       map[game.id] = saved.filter((id) => validIds.has(id));
     }
     return map;
-  }, [categoryMap]);
+  }, [categoryMap, customDecks]);
 
   const getSelectedCategories = useCallback(
     (gameId: GameId): string[] => selectedCategoriesByGame[gameId] ?? [],
@@ -247,10 +430,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       addPlayer,
       updatePlayer,
       removePlayer,
+      movePlayer,
       settings,
       updateSettings,
       getSelectedCategories,
       setSelectedCategories,
+      customDecks,
+      getCustomDecksForGame,
+      createCustomDeck,
+      deleteCustomDeck,
+      addCustomCard,
+      removeCustomCard,
       activePenalty,
       openPenalty,
       switchPenaltyToSoberCard,
@@ -268,10 +458,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       addPlayer,
       updatePlayer,
       removePlayer,
+      movePlayer,
       settings,
       updateSettings,
       getSelectedCategories,
       setSelectedCategories,
+      customDecks,
+      getCustomDecksForGame,
+      createCustomDeck,
+      deleteCustomDeck,
+      addCustomCard,
+      removeCustomCard,
       activePenalty,
       openPenalty,
       switchPenaltyToSoberCard,

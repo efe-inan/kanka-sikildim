@@ -18,6 +18,7 @@ interface GameProps {
   players: Player[];
   selectedCategoryIds: string[];
   onBackToCategories: () => void;
+  isPausedByModal?: boolean;
 }
 
 type Phase = 'setup' | 'handoff' | 'playing' | 'turnSummary' | 'gameOver';
@@ -38,9 +39,14 @@ export function YasakliKelimeGame({
   players,
   selectedCategoryIds,
   onBackToCategories,
+  isPausedByModal = false,
 }: GameProps) {
-  const { settings, openPenalty } = useApp();
-  const pool = useMemo(() => getYasakliKelimeItems(selectedCategoryIds), [selectedCategoryIds]);
+  const { settings, openPenalty, getCustomDecksForGame } = useApp();
+  const customDecks = getCustomDecksForGame('yasakli-kelime');
+  const pool = useMemo(
+    () => getYasakliKelimeItems(selectedCategoryIds, customDecks),
+    [selectedCategoryIds, customDecks]
+  );
   const deck = useDeck(pool, 'yasakli-kelime');
 
   const [phase, setPhase] = useState<Phase>('setup');
@@ -100,7 +106,7 @@ export function YasakliKelimeGame({
   }, [players, teamAIds, teamBIds]);
 
   useEffect(() => {
-    if (phase !== 'playing' || deck.isExhausted) return;
+    if (phase !== 'playing' || deck.isExhausted || isPausedByModal) return;
 
     endAtRef.current = Date.now() + secondsLeftRef.current * 1000;
 
@@ -110,10 +116,10 @@ export function YasakliKelimeGame({
     }, 250);
 
     return () => window.clearInterval(timer);
-  }, [phase, deck.isExhausted]);
+  }, [phase, deck.isExhausted, isPausedByModal]);
 
   useEffect(() => {
-    if (phase !== 'playing' || deck.isExhausted) return;
+    if (phase !== 'playing' || deck.isExhausted || isPausedByModal) return;
     if (secondsLeft === 0) {
       if (lastBeepSecRef.current !== 0) {
         lastBeepSecRef.current = 0;
@@ -126,7 +132,7 @@ export function YasakliKelimeGame({
       lastBeepSecRef.current = secondsLeft;
       playCountdownTick(soundRef.current, vibRef.current, false);
     }
-  }, [phase, secondsLeft, deck.isExhausted]);
+  }, [phase, secondsLeft, deck.isExhausted, isPausedByModal]);
 
   const teamAPlayers = players.filter((p) => teamAIds.includes(p.id));
   const teamBPlayers = players.filter((p) => teamBIds.includes(p.id));
@@ -468,7 +474,7 @@ export function YasakliKelimeGame({
             </div>
           </div>
 
-          <div className="surface-table space-y-4 rounded-[20px] border border-white/12 p-6 text-center shadow-[var(--shadow-paper)]">
+          <div className="surface-table space-y-4 rounded-[20px] border border-[var(--border-strong)] p-6 text-center shadow-[var(--shadow-paper)]">
             {isOvertime && (
               <span className="stamp">Beraberlik uzatması</span>
             )}

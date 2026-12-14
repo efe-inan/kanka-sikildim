@@ -2,9 +2,24 @@ import { MotionConfig } from 'motion/react';
 import { useEffect, type ReactNode } from 'react';
 import { useApp } from '../context/AppContext';
 import { unlockAudioContext } from '../lib/feedback';
+import type { TableTheme } from '../types/game';
+
+const THEME_META_COLOR: Record<TableTheme, string> = {
+  club: '#0D1112',
+  bordeaux: '#150C0E',
+  daylight: '#EFE9DD',
+};
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { settings } = useApp();
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = settings.tableTheme;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', THEME_META_COLOR[settings.tableTheme]);
+    }
+  }, [settings.tableTheme]);
 
   useEffect(() => {
     if (!settings.soundEnabled) return;

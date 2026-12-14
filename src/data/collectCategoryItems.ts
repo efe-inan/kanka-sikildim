@@ -1,4 +1,4 @@
-import type { GameId } from '../types/game';
+import type { CustomCard, CustomDeck, GameId } from '../types/game';
 import { GAMES_BY_ID } from './games';
 
 export function collectCategoryItems<TRaw extends object>(
@@ -22,5 +22,20 @@ export function collectCategoryItems<TRaw extends object>(
     }
   }
 
+  return result;
+}
+
+export function collectCustomDeckCards(
+  customDecks: CustomDeck[],
+  categoryIds: string[]
+): Array<{ card: CustomCard; deck: CustomDeck }> {
+  const selectedSet = new Set(categoryIds);
+  const result: Array<{ card: CustomCard; deck: CustomDeck }> = [];
+  for (const deck of customDecks) {
+    if (!selectedSet.has(deck.id)) continue;
+    for (const card of deck.cards) {
+      result.push({ card, deck });
+    }
+  }
   return result;
 }

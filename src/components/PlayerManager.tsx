@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useApp } from '../context/AppContext';
 import { playErrorFeedback } from '../lib/feedback';
-import { CheckIcon, CloseIcon, EditIcon, PlusIcon, TrashIcon } from './icons/Icons';
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon, CloseIcon, EditIcon, PlusIcon, TrashIcon } from './icons/Icons';
 
 interface PlayerManagerProps {
   minPlayers?: number;
@@ -9,7 +9,7 @@ interface PlayerManagerProps {
 }
 
 export function PlayerManager({ minPlayers, maxPlayers }: PlayerManagerProps) {
-  const { players, addPlayer, updatePlayer, removePlayer, settings } = useApp();
+  const { players, addPlayer, updatePlayer, removePlayer, movePlayer, settings } = useApp();
   const [nameInput, setNameInput] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -109,7 +109,7 @@ export function PlayerManager({ minPlayers, maxPlayers }: PlayerManagerProps) {
         <div className="rounded-[var(--radius-md)] border border-dashed border-[var(--border-strong)] px-4 py-8 text-center">
           <p className="text-sm font-medium text-[var(--text-primary)]">Henüz kimse ekli değil</p>
           <p className="mt-1 text-xs text-[var(--text-secondary)]">
-            İsimleri bir kere gir, beş oyunda da kayıtlı kalsın.
+            İsimleri bir kere gir, tüm oyunlarda kayıtlı kalsın.
           </p>
         </div>
       ) : (
@@ -165,6 +165,28 @@ export function PlayerManager({ minPlayers, maxPlayers }: PlayerManagerProps) {
                     <span className="min-w-0 flex-1 truncate text-sm font-medium text-[var(--text-primary)]">
                       {player.name}
                     </span>
+                    {players.length > 1 && (
+                      <div className="flex items-center gap-0.5 shrink-0">
+                        <button
+                          type="button"
+                          disabled={index === 0}
+                          onClick={() => movePlayer(player.id, 'up')}
+                          aria-label={`${player.name} yukarı taşı`}
+                          className="tactile flex h-8 w-8 items-center justify-center rounded-[var(--radius-xs)] text-[var(--text-muted)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] disabled:opacity-25"
+                        >
+                          <ChevronUpIcon size={15} />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={index === players.length - 1}
+                          onClick={() => movePlayer(player.id, 'down')}
+                          aria-label={`${player.name} aşağı taşı`}
+                          className="tactile flex h-8 w-8 items-center justify-center rounded-[var(--radius-xs)] text-[var(--text-muted)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] disabled:opacity-25"
+                        >
+                          <ChevronDownIcon size={15} />
+                        </button>
+                      </div>
+                    )}
                     <button
                       type="button"
                       onClick={() => startEdit(player.id, player.name)}

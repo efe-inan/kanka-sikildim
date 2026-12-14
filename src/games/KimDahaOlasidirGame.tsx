@@ -25,8 +25,12 @@ export function KimDahaOlasidirGame({
   selectedCategoryIds,
   onBackToCategories,
 }: GameProps) {
-  const { settings, openPenalty } = useApp();
-  const pool = useMemo(() => getKimDahaOlasidirItems(selectedCategoryIds), [selectedCategoryIds]);
+  const { settings, openPenalty, getCustomDecksForGame } = useApp();
+  const customDecks = getCustomDecksForGame('kim-daha-olasidir');
+  const pool = useMemo(
+    () => getKimDahaOlasidirItems(selectedCategoryIds, customDecks),
+    [selectedCategoryIds, customDecks]
+  );
   const deck = useDeck(pool, 'kim-daha-olasidir');
 
   const [phase, setPhase] = useState<Phase>('question');
@@ -252,7 +256,7 @@ export function KimDahaOlasidirGame({
 
       {/* 3-2-1 GERİ SAYIM */}
       {phase === 'countdown' && (
-        <div className="surface-table flex min-h-[320px] flex-col items-center justify-center rounded-[20px] border border-white/12 p-6 text-center shadow-[var(--shadow-paper)]">
+        <div className="surface-table flex min-h-[320px] flex-col items-center justify-center rounded-[20px] border border-[var(--border-strong)] p-6 text-center shadow-[var(--shadow-paper)]">
           <p className="text-xs text-[var(--text-secondary)]">Parmağını hazırla</p>
           <AnimatePresence mode="wait">
             <motion.div

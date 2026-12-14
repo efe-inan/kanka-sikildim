@@ -2,7 +2,17 @@ import { motion } from 'motion/react';
 import type { ReactNode } from 'react';
 import type { GameId } from '../types/game';
 
-export type CardVariant = 'kim' | 'bomba' | 'casus' | 'yasak' | 'yalan' | 'nsfw' | 'penalty';
+export type CardVariant =
+  | 'kim'
+  | 'bomba'
+  | 'casus'
+  | 'yasak'
+  | 'yalan'
+  | 'hic'
+  | 'dc'
+  | 'kelime'
+  | 'nsfw'
+  | 'penalty';
 
 export const GAME_TO_CARD_VARIANT: Record<GameId, CardVariant> = {
   'kim-daha-olasidir': 'kim',
@@ -10,6 +20,9 @@ export const GAME_TO_CARD_VARIANT: Record<GameId, CardVariant> = {
   casus: 'casus',
   'yasakli-kelime': 'yasak',
   'iki-dogru-bir-yalan': 'yalan',
+  'ben-hic-yapmadim': 'hic',
+  'dogruluk-cesaret': 'dc',
+  'yakin-kelime': 'kelime',
 };
 
 export const FRAME_CLASS: Record<CardVariant, string> = {
@@ -18,6 +31,9 @@ export const FRAME_CLASS: Record<CardVariant, string> = {
   casus: 'card-frame-casus',
   yasak: 'card-frame-yasak',
   yalan: 'card-frame-yalan',
+  hic: 'card-frame-hic',
+  dc: 'card-frame-dc',
+  kelime: 'card-frame-kelime',
   nsfw: 'card-frame-nsfw',
   penalty: 'card-frame-penalty',
 };
@@ -28,6 +44,9 @@ const VARIANT_CODE: Record<CardVariant, string> = {
   casus: '03',
   yasak: '04',
   yalan: '05',
+  hic: '06',
+  dc: '07',
+  kelime: '08',
   nsfw: '+18',
   penalty: 'CZ',
 };

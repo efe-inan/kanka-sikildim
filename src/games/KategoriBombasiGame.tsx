@@ -18,6 +18,7 @@ interface GameProps {
   players: Player[];
   selectedCategoryIds: string[];
   onBackToCategories: () => void;
+  isPausedByModal?: boolean;
 }
 
 type Phase = 'ready' | 'running' | 'exploded';
@@ -26,9 +27,14 @@ export function KategoriBombasiGame({
   players,
   selectedCategoryIds,
   onBackToCategories,
+  isPausedByModal = false,
 }: GameProps) {
-  const { settings, openPenalty } = useApp();
-  const pool = useMemo(() => getKategoriBombasiItems(selectedCategoryIds), [selectedCategoryIds]);
+  const { settings, openPenalty, getCustomDecksForGame } = useApp();
+  const customDecks = getCustomDecksForGame('kategori-bombasi');
+  const pool = useMemo(
+    () => getKategoriBombasiItems(selectedCategoryIds, customDecks),
+    [selectedCategoryIds, customDecks]
+  );
   const deck = useDeck(pool, 'kategori-bombasi');
 
   const [phase, setPhase] = useState<Phase>('ready');
@@ -46,6 +52,8 @@ export function KategoriBombasiGame({
   const turnIndexRef = useRef(turnIndex);
   const playersRef = useRef(players);
   const activeVariantRef = useRef<'bomba' | 'nsfw'>('bomba');
+  const totalMsRef = useRef(0);
+  const remainingMsRef = useRef(0);
 
   soundRef.current = settings.soundEnabled;
   vibRef.current = settings.vibrationEnabled;
@@ -54,14 +62,16 @@ export function KategoriBombasiGame({
   activeVariantRef.current = deck.current?.categoryId === 'nsfw' ? 'nsfw' : 'bomba';
 
   useEffect(() => {
-    if (phase !== 'running') return;
+    if (phase !== 'running' || isPausedByModal) return;
 
-    const totalMs = (20 + Math.floor(Math.random() * 41)) * 1000;
-    const startAt = Date.now();
-    const endAt = startAt + totalMs;
+    const remainingTotal = remainingMsRef.current > 0 ? remainingMsRef.current : 1000;
+    const totalMs = totalMsRef.current > 0 ? totalMsRef.current : remainingTotal;
+    const endAt = Date.now() + remainingTotal;
+    const startAt = endAt - totalMs;
 
     let tickTimerId: number | null = null;
     let cancelled = false;
+    let exploded = false;
 
     const scheduleTick = () => {
       if (cancelled) return;
@@ -79,6 +89,8 @@ export function KategoriBombasiGame({
 
     const boomTimerId = window.setTimeout(() => {
       if (cancelled) return;
+      exploded = true;
+      remainingMsRef.current = 0;
       const list = playersRef.current;
       const victim = list.length > 0 ? list[turnIndexRef.current % list.length] : undefined;
       playBoomFeedback(soundRef.current, vibRef.current);
@@ -89,16 +101,19 @@ export function KategoriBombasiGame({
       }
       setUrgencyLevel(1);
       setPhase('exploded');
-    }, totalMs);
+    }, remainingTotal);
 
     scheduleTick();
 
     return () => {
       cancelled = true;
+      if (!exploded) {
+        remainingMsRef.current = Math.max(200, endAt - Date.now());
+      }
       window.clearTimeout(boomTimerId);
       if (tickTimerId !== null) window.clearTimeout(tickTimerId);
     };
-  }, [phase]);
+  }, [phase, isPausedByModal]);
 
   const safePlayerCount = Math.max(1, players.length);
   const currentPlayer = players.length > 0 ? players[turnIndex % players.length] : undefined;
@@ -110,6 +125,9 @@ export function KategoriBombasiGame({
 
   const startBomb = () => {
     playTapFeedback(settings.soundEnabled, settings.vibrationEnabled);
+    const totalMs = (20 + Math.floor(Math.random() * 41)) * 1000;
+    totalMsRef.current = totalMs;
+    remainingMsRef.current = totalMs;
     setTurnIndex(starterIndex % safePlayerCount);
     setObjectionNotice(false);
     setUrgencyLevel(0);
@@ -188,7 +206,7 @@ export function KategoriBombasiGame({
 
       {/* HAZIR */}
       {phase === 'ready' && deck.current && (
-        <div className="surface-table space-y-5 rounded-[20px] border border-white/12 p-6 text-center shadow-[var(--shadow-paper)]">
+        <div className="surface-table space-y-5 rounded-[20px] border border-[var(--border-strong)] p-6 text-center shadow-[var(--shadow-paper)]">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-base)] text-[var(--accent)]">
             <BombIcon size={22} />
           </div>
@@ -244,6 +262,12 @@ export function KategoriBombasiGame({
                 </p>
               </div>
             </div>
+
+            {isPausedByModal && (
+              <p className="mt-2 font-mono-label text-[11px] text-[var(--brass)]">
+                Süre duraklatıldı
+              </p>
+            )}
 
             {objectionNotice && (
               <p role="alert" className="mt-3 text-xs font-medium text-[var(--accent)]">

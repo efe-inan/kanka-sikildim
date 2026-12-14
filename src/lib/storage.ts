@@ -1,15 +1,17 @@
-import type { AppSettings, GameId, Player } from '../types/game';
+import type { AppSettings, CustomCard, CustomDeck, GameId, Player } from '../types/game';
 
 const KEYS = {
   players: 'ks_players_v1',
   settings: 'ks_settings_v1',
   categories: 'ks_categories_v2',
+  customDecks: 'ks_custom_decks_v1',
 } as const;
 
 export const DEFAULT_SETTINGS: AppSettings = {
   soundEnabled: false,
   vibrationEnabled: true,
   penaltyMode: 'sober',
+  tableTheme: 'club',
 };
 
 function getLocalStorage(): Storage | undefined {
@@ -73,6 +75,10 @@ export function loadSettings(): AppSettings {
       obj.penaltyMode === 'alcohol' || obj.penaltyMode === 'sober' || obj.penaltyMode === 'off'
         ? obj.penaltyMode
         : DEFAULT_SETTINGS.penaltyMode,
+    tableTheme:
+      obj.tableTheme === 'club' || obj.tableTheme === 'bordeaux' || obj.tableTheme === 'daylight'
+        ? obj.tableTheme
+        : DEFAULT_SETTINGS.tableTheme,
   };
 }
 
@@ -98,4 +104,50 @@ export function loadCategorySelections(): CategorySelectionMap {
 
 export function saveCategorySelections(map: CategorySelectionMap): void {
   safeWriteJson(getLocalStorage(), KEYS.categories, map);
+}
+
+export function loadCustomDecks(): CustomDeck[] {
+  const raw = safeReadJson<unknown>(getLocalStorage(), KEYS.customDecks, []);
+  if (!Array.isArray(raw)) return [];
+  const decks: CustomDeck[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== 'object') continue;
+    const obj = item as Partial<CustomDeck>;
+    if (
+      typeof obj.id !== 'string' ||
+      typeof obj.gameId !== 'string' ||
+      typeof obj.name !== 'string' ||
+      !obj.name.trim() ||
+      !Array.isArray(obj.cards)
+    ) {
+      continue;
+    }
+    const validCards: CustomCard[] = [];
+    for (const c of obj.cards) {
+      if (!c || typeof c !== 'object') continue;
+      const card = c as Partial<CustomCard>;
+      if (typeof card.id !== 'string' || typeof card.primary !== 'string' || !card.primary.trim()) {
+        continue;
+      }
+      validCards.push({
+        id: card.id,
+        primary: card.primary,
+        secondary: typeof card.secondary === 'string' ? card.secondary : undefined,
+        forbidden: Array.isArray(card.forbidden)
+          ? card.forbidden.filter((x): x is string => typeof x === 'string')
+          : undefined,
+      });
+    }
+    decks.push({
+      id: obj.id,
+      gameId: obj.gameId as GameId,
+      name: obj.name,
+      cards: validCards,
+    });
+  }
+  return decks;
+}
+
+export function saveCustomDecks(decks: CustomDeck[]): void {
+  safeWriteJson(getLocalStorage(), KEYS.customDecks, decks);
 }

@@ -17,24 +17,36 @@ interface GameProps {
   players: Player[];
   selectedCategoryIds: string[];
   onBackToCategories: () => void;
+  isPausedByModal?: boolean;
 }
 
-type Phase = 'setup' | 'deal' | 'discuss' | 'vote' | 'spyGuess' | 'result';
+type Phase = 'setup' | 'deal' | 'discuss' | 'vote' | 'spyCaughtContinue' | 'spyGuess' | 'result';
 type CardState = 'locked' | 'revealed' | 'closed';
 
 const DURATION_OPTIONS = [3, 5, 8, 10] as const;
 
-export function CasusGame({ players, selectedCategoryIds, onBackToCategories }: GameProps) {
-  const { settings, openPenalty } = useApp();
-  const pool = useMemo(() => getCasusItems(selectedCategoryIds), [selectedCategoryIds]);
+export function CasusGame({
+  players,
+  selectedCategoryIds,
+  onBackToCategories,
+  isPausedByModal = false,
+}: GameProps) {
+  const { settings, openPenalty, getCustomDecksForGame } = useApp();
+  const customDecks = getCustomDecksForGame('casus');
+  const pool = useMemo(
+    () => getCasusItems(selectedCategoryIds, customDecks),
+    [selectedCategoryIds, customDecks]
+  );
   const deck = useDeck(pool, 'casus');
 
   const [phase, setPhase] = useState<Phase>('setup');
   const [spyCount, setSpyCount] = useState<1 | 2>(1);
+  const [spiesKnowEachOther, setSpiesKnowEachOther] = useState(false);
   const [discussMinutes, setDiscussMinutes] = useState<number>(5);
 
   const [activeLocation, setActiveLocation] = useState<CasusItem | null>(null);
   const [spyIds, setSpyIds] = useState<string[]>([]);
+  const [eliminatedSpyIds, setEliminatedSpyIds] = useState<string[]>([]);
   const [dealIndex, setDealIndex] = useState(0);
   const [cardState, setCardState] = useState<CardState>('locked');
 
@@ -64,7 +76,7 @@ export function CasusGame({ players, selectedCategoryIds, onBackToCategories }: 
   }, [players.length, spyCount]);
 
   useEffect(() => {
-    if (phase !== 'discuss' || timerPaused) return;
+    if (phase !== 'discuss' || timerPaused || isPausedByModal) return;
     if (secondsLeftRef.current <= 0) return;
 
     endAtRef.current = Date.now() + secondsLeftRef.current * 1000;
@@ -79,7 +91,7 @@ export function CasusGame({ players, selectedCategoryIds, onBackToCategories }: 
     }, 250);
 
     return () => window.clearInterval(timer);
-  }, [phase, timerPaused]);
+  }, [phase, timerPaused, isPausedByModal]);
 
   const sortedLocations = useMemo(() => {
     const q = locationFilter.trim().toLocaleLowerCase('tr-TR');
@@ -98,6 +110,7 @@ export function CasusGame({ players, selectedCategoryIds, onBackToCategories }: 
 
     setActiveLocation(chosenLocation);
     setSpyIds(chosenSpies);
+    setEliminatedSpyIds([]);
     setDealIndex(0);
     setCardState('locked');
     setVotedSuspectId(null);
@@ -137,8 +150,14 @@ export function CasusGame({ players, selectedCategoryIds, onBackToCategories }: 
     }
     const caughtSpy = spyIds.includes(votedSuspectId);
     if (caughtSpy) {
+      const nextEliminated = [...eliminatedSpyIds, votedSuspectId];
+      setEliminatedSpyIds(nextEliminated);
       playSuccessFeedback(settings.soundEnabled, settings.vibrationEnabled);
-      setPhase('spyGuess');
+      if (nextEliminated.length < spyIds.length) {
+        setPhase('spyCaughtContinue');
+      } else {
+        setPhase('spyGuess');
+      }
     } else {
       playErrorFeedback(settings.soundEnabled, settings.vibrationEnabled);
       setWinnerSide('spies');
@@ -179,8 +198,15 @@ export function CasusGame({ players, selectedCategoryIds, onBackToCategories }: 
 
   const currentPlayer = players[dealIndex];
   const isCurrentSpy = currentPlayer ? spyIds.includes(currentPlayer.id) : false;
+  const otherSpyNames =
+    isCurrentSpy && spiesKnowEachOther
+      ? players.filter((p) => p.id !== currentPlayer?.id && spyIds.includes(p.id)).map((p) => p.name)
+      : [];
   const spyNames = players.filter((p) => spyIds.includes(p.id)).map((p) => p.name);
   const nonSpyNames = players.filter((p) => !spyIds.includes(p.id)).map((p) => p.name);
+  const remainingSpiesCount = Math.max(0, spyIds.length - eliminatedSpyIds.length);
+  const voteCandidates = players.filter((p) => !eliminatedSpyIds.includes(p.id));
+  const lastSuspectName = players.find((p) => p.id === votedSuspectId)?.name ?? 'Şüpheli';
 
   const minutes = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
   const seconds = String(secondsLeft % 60).padStart(2, '0');
@@ -229,9 +255,28 @@ export function CasusGame({ players, selectedCategoryIds, onBackToCategories }: 
               </p>
             ) : (
               spyCount === 2 && (
-                <p className="mt-1.5 text-xs text-[var(--text-muted)]">
-                  2 casus birbirini bilmez; bir casus yakalanırsa mekanı tahmin hakkı açılır.
-                </p>
+                <div className="mt-3 space-y-2">
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={spiesKnowEachOther}
+                    onClick={() => {
+                      playTapFeedback(settings.soundEnabled, settings.vibrationEnabled);
+                      setSpiesKnowEachOther((prev) => !prev);
+                    }}
+                    className="tactile flex w-full items-center justify-between rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-3 py-2.5 text-xs"
+                  >
+                    <span className="font-medium text-[var(--text-primary)]">
+                      Casuslar birbirini görsün
+                    </span>
+                    <span className="font-mono-label text-[var(--text-secondary)]">
+                      {spiesKnowEachOther ? 'Açık' : 'Kapalı'}
+                    </span>
+                  </button>
+                  <p className="text-xs text-[var(--text-muted)]">
+                    1. casus yakalanırsa grup kalan casusu aramaya devam eder.
+                  </p>
+                </div>
               )
             )}
           </div>
@@ -328,6 +373,11 @@ export function CasusGame({ players, selectedCategoryIds, onBackToCategories }: 
                   <h2 className="font-display text-3xl font-medium text-[var(--paper-ink)]">
                     Sen casussun
                   </h2>
+                  {otherSpyNames.length > 0 && (
+                    <p className="font-mono-label text-xs font-semibold text-[var(--accent)]">
+                      Diğer casus: {otherSpyNames.join(', ')}
+                    </p>
+                  )}
                   <p className="mx-auto max-w-[26ch] text-xs leading-relaxed text-[var(--paper-muted)]">
                     Mekanı bilmiyorsun. Sorulara çaktırmadan cevap ver, konuşmalardan çöz.
                   </p>
@@ -379,9 +429,9 @@ export function CasusGame({ players, selectedCategoryIds, onBackToCategories }: 
 
       {/* TARTIŞMA */}
       {phase === 'discuss' && (
-        <div className="surface-table space-y-4 rounded-[20px] border border-white/12 p-6 text-center shadow-[var(--shadow-paper)]">
+        <div className="surface-table space-y-4 rounded-[20px] border border-[var(--border-strong)] p-6 text-center shadow-[var(--shadow-paper)]">
           <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
-            <span>{spyIds.length} casus aranızda</span>
+            <span>{remainingSpiesCount} casus kaldı</span>
             <span>Tartışma</span>
           </div>
 
@@ -394,9 +444,11 @@ export function CasusGame({ players, selectedCategoryIds, onBackToCategories }: 
           </div>
 
           <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-            {secondsLeft === 0
-              ? 'Süre bitti, oylamaya geçin.'
-              : 'Sırayla birbirinize kısa sorular sorun. Şüphelendiğiniz an oylamaya geçebilirsiniz.'}
+            {isPausedByModal
+              ? 'Sayaç duraklatıldı.'
+              : secondsLeft === 0
+                ? 'Süre bitti, oylamaya geçin.'
+                : 'Sırayla birbirinize kısa sorular sorun. Şüphelendiğiniz an oylamaya geçebilirsiniz.'}
           </p>
 
           <div className="grid grid-cols-2 gap-2.5 pt-2">
@@ -433,12 +485,14 @@ export function CasusGame({ players, selectedCategoryIds, onBackToCategories }: 
               Casus kim?
             </h2>
             <p className="mt-1 text-xs text-[var(--text-secondary)]">
-              Grupça karar verdiğiniz şüpheliyi seçin.
+              {eliminatedSpyIds.length > 0
+                ? `Kalan ${remainingSpiesCount} casusu bulun.`
+                : 'Grupça karar verdiğiniz şüpheliyi seçin.'}
             </p>
           </div>
 
           <div className="border-t border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]">
-            {players.map((player) => {
+            {voteCandidates.map((player) => {
               const selected = votedSuspectId === player.id;
               return (
                 <button
@@ -472,6 +526,43 @@ export function CasusGame({ players, selectedCategoryIds, onBackToCategories }: 
         </div>
       )}
 
+      {/* 1. CASUS YAKALANDI (2 CASUS MODU) */}
+      {phase === 'spyCaughtContinue' && (
+        <div className="space-y-4 rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 text-center">
+          <span className="stamp">1. casus yakalandı</span>
+          <h2 className="font-display text-2xl font-medium text-[var(--text-primary)]">
+            {lastSuspectName} casus çıktı!
+          </h2>
+          <p className="text-sm text-[var(--text-secondary)]">
+            Aranızda {remainingSpiesCount} casus daha var. Onu da yakalamadan oyun bitmez.
+          </p>
+          <div className="grid grid-cols-2 gap-2.5 pt-2">
+            <button
+              type="button"
+              onClick={() => {
+                playTapFeedback(settings.soundEnabled, settings.vibrationEnabled);
+                setVotedSuspectId(null);
+                setPhase('discuss');
+              }}
+              className="tactile btn-secondary h-12 text-sm"
+            >
+              Tartışmaya dön
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                playTapFeedback(settings.soundEnabled, settings.vibrationEnabled);
+                setVotedSuspectId(null);
+                setPhase('vote');
+              }}
+              className="tactile btn-primary h-12 text-sm"
+            >
+              2. casusu oyla
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* MEKAN TAHMİNİ */}
       {phase === 'spyGuess' && (
         <div className="space-y-4 rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5">
@@ -481,10 +572,10 @@ export function CasusGame({ players, selectedCategoryIds, onBackToCategories }: 
                 Son şans: Mekan neresi?
               </h2>
               <p className="mt-1 text-xs text-[var(--text-secondary)]">
-                <strong className="text-[var(--text-primary)]">
-                  {players.find((p) => p.id === votedSuspectId)?.name}
-                </strong>{' '}
-                casustu. Mekanı bilirse yine kazanır.
+                <strong className="text-[var(--text-primary)]">{spyNames.join(' & ')}</strong>{' '}
+                {spyNames.length > 1
+                  ? 'yakalandı. Mekanı doğru tahmin ederlerse yine kazanırlar.'
+                  : 'casustu. Mekanı bilirse yine kazanır.'}
               </p>
             </div>
             <span className="stamp">Yakalandı</span>

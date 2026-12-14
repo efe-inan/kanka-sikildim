@@ -27,6 +27,15 @@ const YasakliKelimeGame = lazy(() =>
 const IkiDogruBirYalanGame = lazy(() =>
   import('../games/IkiDogruBirYalanGame').then((m) => ({ default: m.IkiDogruBirYalanGame }))
 );
+const BenHicYapmadimGame = lazy(() =>
+  import('../games/BenHicYapmadimGame').then((m) => ({ default: m.BenHicYapmadimGame }))
+);
+const DogrulukCesaretGame = lazy(() =>
+  import('../games/DogrulukCesaretGame').then((m) => ({ default: m.DogrulukCesaretGame }))
+);
+const YakinKelimeGame = lazy(() =>
+  import('../games/YakinKelimeGame').then((m) => ({ default: m.YakinKelimeGame }))
+);
 
 type FlowStep = 'players' | 'categories' | 'play';
 
@@ -37,8 +46,16 @@ function isPlayerCountValid(count: number, game: GameMeta): boolean {
 export function GameFlowPage() {
   const { gameId } = useParams<{ gameId: string }>();
   const navigate = useNavigate();
-  const { players, settings, getSelectedCategories, setSelectedCategories, setIsGameActive } =
-    useApp();
+  const {
+    players,
+    settings,
+    getSelectedCategories,
+    setSelectedCategories,
+    setIsGameActive,
+    settingsOpen,
+    playersSheetOpen,
+    activePenalty,
+  } = useApp();
 
   const game = gameId && gameId in GAMES_BY_ID ? GAMES_BY_ID[gameId as GameId] : null;
   const [step, setStep] = useState<FlowStep>(() =>
@@ -137,6 +154,8 @@ export function GameFlowPage() {
   const selectedCategoryIds = getSelectedCategories(game.id);
   const playerCountValid = isPlayerCountValid(players.length, game);
   const canStartGame = playerCountValid && selectedCategoryIds.length > 0;
+  const isPausedByModal =
+    howToOpen || exitTarget !== null || settingsOpen || playersSheetOpen || activePenalty !== null;
 
   const stepSubtitle =
     step === 'players' ? 'Oyuncular' : step === 'categories' ? 'Kategoriler' : undefined;
@@ -187,10 +206,17 @@ export function GameFlowPage() {
         }
       >
         {game.id === 'kim-daha-olasidir' && <KimDahaOlasidirGame {...commonProps} />}
-        {game.id === 'kategori-bombasi' && <KategoriBombasiGame {...commonProps} />}
-        {game.id === 'casus' && <CasusGame {...commonProps} />}
-        {game.id === 'yasakli-kelime' && <YasakliKelimeGame {...commonProps} />}
+        {game.id === 'kategori-bombasi' && (
+          <KategoriBombasiGame {...commonProps} isPausedByModal={isPausedByModal} />
+        )}
+        {game.id === 'casus' && <CasusGame {...commonProps} isPausedByModal={isPausedByModal} />}
+        {game.id === 'yasakli-kelime' && (
+          <YasakliKelimeGame {...commonProps} isPausedByModal={isPausedByModal} />
+        )}
         {game.id === 'iki-dogru-bir-yalan' && <IkiDogruBirYalanGame {...commonProps} />}
+        {game.id === 'ben-hic-yapmadim' && <BenHicYapmadimGame {...commonProps} />}
+        {game.id === 'dogruluk-cesaret' && <DogrulukCesaretGame {...commonProps} />}
+        {game.id === 'yakin-kelime' && <YakinKelimeGame {...commonProps} />}
       </Suspense>
     );
   };

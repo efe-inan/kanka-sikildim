@@ -173,6 +173,35 @@ export function CloseIcon(props: IconProps) {
   );
 }
 
+export function ChevronUpIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="m6 15 6-6 6 6" />
+    </BaseIcon>
+  );
+}
+
+export function ChevronDownIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="m6 9 6 6 6-6" />
+    </BaseIcon>
+  );
+}
+
+export function DiceIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <rect x="4" y="4" width="16" height="16" rx="3" />
+      <circle cx="9" cy="9" r="1" fill="currentColor" stroke="none" />
+      <circle cx="15" cy="9" r="1" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
+      <circle cx="9" cy="15" r="1" fill="currentColor" stroke="none" />
+      <circle cx="15" cy="15" r="1" fill="currentColor" stroke="none" />
+    </BaseIcon>
+  );
+}
+
 export function DrinkIcon(props: IconProps) {
   return (
     <BaseIcon {...props}>
@@ -242,6 +271,34 @@ export function MaskIcon(props: IconProps) {
   );
 }
 
+export function HandIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M8 13V6.5a1.2 1.2 0 0 1 2.4 0V11" />
+      <path d="M10.4 11V5.2a1.2 1.2 0 0 1 2.4 0V11" />
+      <path d="M12.8 11V6.2a1.2 1.2 0 0 1 2.4 0V12" />
+      <path d="M15.2 12V8.8a1.2 1.2 0 0 1 2.4 0V15a5.5 5.5 0 0 1-5.5 5.5h-.8a5.5 5.5 0 0 1-5.3-4l-1.3-4.2a1.2 1.2 0 0 1 2.2-.9L8 13" />
+    </BaseIcon>
+  );
+}
+
+export function FlameIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M12 3.5c1.5 2.4 4.8 4.8 4.8 9a4.8 4.8 0 0 1-9.6 0c0-2.1 1-4.1 2.1-5.4.1 1.4.9 2.3 1.9 2.6-.3-2.2.2-4.3.8-6.2Z" />
+    </BaseIcon>
+  );
+}
+
+export function WordsIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <circle cx="9.5" cy="12" r="5" />
+      <circle cx="14.5" cy="12" r="5" />
+    </BaseIcon>
+  );
+}
+
 export function GameIcon({ gameId, size = 18 }: { gameId: GameId; size?: number }) {
   switch (gameId) {
     case 'kim-daha-olasidir':
@@ -254,5 +311,11 @@ export function GameIcon({ gameId, size = 18 }: { gameId: GameId; size?: number 
       return <BanIcon size={size} />;
     case 'iki-dogru-bir-yalan':
       return <MaskIcon size={size} />;
+    case 'ben-hic-yapmadim':
+      return <HandIcon size={size} />;
+    case 'dogruluk-cesaret':
+      return <FlameIcon size={size} />;
+    case 'yakin-kelime':
+      return <WordsIcon size={size} />;
   }
 }

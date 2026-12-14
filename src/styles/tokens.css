@@ -46,3 +46,59 @@
   /* Tek geçiş eğrisi */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Tema 2: Bordo Meyhane */
+:root[data-theme='bordeaux'] {
+  --bg-base: #150C0E;
+  --bg-surface: #1F1215;
+  --bg-elevated: #2A181C;
+  --bg-hover: #352025;
+  --bg-scrim: rgba(12, 6, 8, 0.82);
+
+  --border-hairline: rgba(248, 241, 229, 0.10);
+  --border-strong: rgba(248, 241, 229, 0.19);
+
+  --text-primary: #F8F1E5;
+  --text-secondary: #BAACA6;
+  --text-muted: #84746F;
+
+  --paper-bg: #F8F1E5;
+  --paper-surface: #ECE1D0;
+  --paper-ink: #191214;
+  --paper-muted: #655753;
+  --paper-rule: rgba(25, 18, 20, 0.14);
+
+  --accent: #E54834;
+  --accent-soft: rgba(229, 72, 52, 0.17);
+  --brass: #E0B86A;
+}
+
+/* Tema 3: Gündüz Kâğıt */
+:root[data-theme='daylight'] {
+  --bg-base: #EFE9DD;
+  --bg-surface: #E6DEC9;
+  --bg-elevated: #DDD3BC;
+  --bg-hover: #D3C7AC;
+  --bg-scrim: rgba(22, 20, 17, 0.58);
+
+  --border-hairline: rgba(24, 22, 19, 0.11);
+  --border-strong: rgba(24, 22, 19, 0.22);
+
+  --text-primary: #171614;
+  --text-secondary: #4D4840;
+  --text-muted: #706A5F;
+
+  --paper-bg: #FCF9F2;
+  --paper-surface: #F0E9DA;
+  --paper-ink: #171614;
+  --paper-muted: #5C5549;
+  --paper-rule: rgba(23, 22, 20, 0.14);
+
+  --accent: #C93A1E;
+  --accent-soft: rgba(201, 58, 30, 0.14);
+  --brass: #9A6B1F;
+  --semantic-positive: #15803D;
+
+  --shadow-paper: 0 18px 40px rgba(24, 20, 14, 0.14);
+  --shadow-sheet: 0 -10px 32px rgba(24, 20, 14, 0.16);
+}

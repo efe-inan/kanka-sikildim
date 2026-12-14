@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useCallback, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { playTapFeedback } from '../lib/feedback';
-import type { PenaltyMode } from '../types/game';
+import type { PenaltyMode, TableTheme } from '../types/game';
 import {
   CloseIcon,
   ReceiptIcon,
@@ -16,6 +16,12 @@ const PENALTY_OPTIONS: { value: PenaltyMode; label: string; hint: string }[] = [
   { value: 'alcohol', label: 'Alkollü', hint: '1–3 yudum veya shot (istemezse ceza kartı çekilebilir)' },
   { value: 'sober', label: 'Alkolsüz', hint: '50 görev, itiraf, taklit, mesaj ve sosyal kartından çekilir' },
   { value: 'off', label: 'Kapalı', hint: 'Oyunlarda ceza adisyonu çıkmaz' },
+];
+
+const THEME_OPTIONS: { value: TableTheme; label: string; swatch: string }[] = [
+  { value: 'club', label: 'Kulüp', swatch: '#0D1112' },
+  { value: 'bordeaux', label: 'Meyhane', swatch: '#2A181C' },
+  { value: 'daylight', label: 'Gündüz', swatch: '#EFE9DD' },
 ];
 
 export function SettingsSheet() {
@@ -111,6 +117,38 @@ export function SettingsSheet() {
               <p className="mt-2 text-xs text-[var(--text-muted)]">
                 {PENALTY_OPTIONS.find((o) => o.value === settings.penaltyMode)?.hint}
               </p>
+            </div>
+
+            {/* Masa Teması */}
+            <div className="mt-5">
+              <p className="text-sm font-medium text-[var(--text-primary)]">Masa teması</p>
+              <div className="mt-2 grid grid-cols-3 gap-2">
+                {THEME_OPTIONS.map((option) => {
+                  const active = settings.tableTheme === option.value;
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      onClick={() => {
+                        playTapFeedback(settings.soundEnabled, settings.vibrationEnabled);
+                        updateSettings({ tableTheme: option.value });
+                      }}
+                      className={`tactile flex h-10 items-center justify-center gap-2 rounded-[var(--radius-sm)] border text-xs font-medium ${
+                        active
+                          ? 'border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-base)]'
+                          : 'border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="h-3 w-3 rounded-full border border-white/25"
+                        style={{ backgroundColor: option.swatch }}
+                      />
+                      <span>{option.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             {/* Ses ve Titreşim */}

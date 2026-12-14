@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { FRAME_CLASS, GAME_TO_CARD_VARIANT, type CardVariant } from '../components/GameCard';
 import {
   ArrowRightIcon,
+  DiceIcon,
   GameIcon,
   ReceiptIcon,
   SettingsIcon,
@@ -10,7 +11,7 @@ import {
 } from '../components/icons/Icons';
 import { useApp } from '../context/AppContext';
 import { GAMES } from '../data/games';
-import { playTapFeedback } from '../lib/feedback';
+import { playSuccessFeedback, playTapFeedback } from '../lib/feedback';
 import type { GameId } from '../types/game';
 
 const PENALTY_MODE_LABELS = {
@@ -20,8 +21,21 @@ const PENALTY_MODE_LABELS = {
 } as const;
 
 export function HomePage() {
+  const navigate = useNavigate();
   const { players, settings, updateSettings, setSettingsOpen, setPlayersSheetOpen } = useApp();
   const [hoveredGameId, setHoveredGameId] = useState<GameId | null>(null);
+
+  const pickRandomGame = () => {
+    const eligible = GAMES.filter(
+      (g) =>
+        players.length >= g.minPlayers &&
+        (typeof g.maxPlayers !== 'number' || players.length <= g.maxPlayers)
+    );
+    const pool = eligible.length > 0 ? eligible : GAMES;
+    const chosen = pool[Math.floor(Math.random() * pool.length)];
+    playSuccessFeedback(settings.soundEnabled, settings.vibrationEnabled);
+    navigate(`/oyun/${chosen.id}`);
+  };
 
   const cyclePenaltyMode = () => {
     playTapFeedback(settings.soundEnabled, settings.vibrationEnabled);
@@ -43,13 +57,13 @@ export function HomePage() {
           <div>
             <div className="mb-2.5 flex items-center gap-2 font-mono-label text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--brass)]">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--brass)]" aria-hidden="true" />
-              <span>MASA BASKISI · 5 OYUN</span>
+              <span>MASA BASKISI · 8 OYUN</span>
             </div>
             <h1 className="font-display text-[36px] leading-[1.03] font-medium tracking-[-0.025em] text-[var(--text-primary)] sm:text-[46px]">
               Kanka Sıkıldım
             </h1>
             <p className="mt-3 max-w-[32ch] text-sm leading-relaxed text-[var(--text-secondary)]">
-              Tek telefondan, masadaki herkesle oynanan beş parti oyunu.
+              Tek telefondan, masadaki herkesle oynanan sekiz parti oyunu.
             </p>
           </div>
 
@@ -172,6 +186,20 @@ export function HomePage() {
 
       {/* SAĞ PANEL: Minyatür Desenli Kart Kapaklı 5 Oyun Menüsü */}
       <main className="flex-1 px-5 pt-4 pb-24 lg:col-span-7 lg:flex lg:flex-col lg:justify-center lg:px-14 lg:py-12">
+        <div className="mx-auto mb-3 flex w-full max-w-2xl items-center justify-between gap-3">
+          <span className="font-mono-label text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">
+            Oyun seç
+          </span>
+          <button
+            type="button"
+            onClick={pickRandomGame}
+            className="tactile inline-flex h-9 items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--brass)]/35 bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--brass)] hover:bg-[var(--bg-elevated)]"
+          >
+            <DiceIcon size={15} />
+            <span>Kararsızım, oyun seç</span>
+          </button>
+        </div>
+
         <div className="mx-auto w-full max-w-2xl border-t border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]">
           {GAMES.map((game) => {
             const variant = GAME_TO_CARD_VARIANT[game.id];

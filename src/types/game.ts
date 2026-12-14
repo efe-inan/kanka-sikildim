@@ -3,7 +3,10 @@ export type GameId =
   | 'kategori-bombasi'
   | 'casus'
   | 'yasakli-kelime'
-  | 'iki-dogru-bir-yalan';
+  | 'iki-dogru-bir-yalan'
+  | 'ben-hic-yapmadim'
+  | 'dogruluk-cesaret'
+  | 'yakin-kelime';
 
 export interface Player {
   id: string;
@@ -12,10 +15,13 @@ export interface Player {
 
 export type PenaltyMode = 'alcohol' | 'sober' | 'off';
 
+export type TableTheme = 'club' | 'bordeaux' | 'daylight';
+
 export interface AppSettings {
   soundEnabled: boolean;
   vibrationEnabled: boolean;
   penaltyMode: PenaltyMode;
+  tableTheme: TableTheme;
 }
 
 export interface CategoryMeta {
@@ -54,4 +60,18 @@ export interface PenaltyPayload {
   drinkUnit?: 'yudum' | 'shot';
   drinkText?: string;
   card?: PenaltyCard;
+}
+
+export interface CustomCard {
+  id: string;
+  primary: string;
+  secondary?: string;
+  forbidden?: string[];
+}
+
+export interface CustomDeck {
+  id: string;
+  gameId: GameId;
+  name: string;
+  cards: CustomCard[];
 }

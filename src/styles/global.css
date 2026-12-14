@@ -124,7 +124,7 @@
   border-radius: var(--radius-sm);
 }
 .btn-primary:hover:not(:disabled) {
-  background-color: #FFFFFF;
+  opacity: 0.9;
 }
 
 .btn-secondary {

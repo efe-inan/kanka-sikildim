@@ -6,7 +6,8 @@ import gunlukHayat from './gunluk-hayat.json';
 import flortIliskiler from './flort-iliskiler.json';
 import utancKaos from './utanc-kaos.json';
 import nsfw from './nsfw.json';
-import { collectCategoryItems } from '../collectCategoryItems';
+import { collectCategoryItems, collectCustomDeckCards } from '../collectCategoryItems';
+import type { CustomDeck } from '../../types/game';
 
 interface RawTabooCard {
   id: string;
@@ -30,6 +31,19 @@ const DATA_BY_CATEGORY: Record<string, RawTabooCard[]> = {
   nsfw,
 };
 
-export function getYasakliKelimeItems(categoryIds: string[]): YasakliKelimeItem[] {
-  return collectCategoryItems('yasakli-kelime', DATA_BY_CATEGORY, categoryIds);
+export function getYasakliKelimeItems(
+  categoryIds: string[],
+  customDecks: CustomDeck[] = []
+): YasakliKelimeItem[] {
+  const base = collectCategoryItems('yasakli-kelime', DATA_BY_CATEGORY, categoryIds);
+  const custom = collectCustomDeckCards(customDecks, categoryIds)
+    .filter(({ card }) => Array.isArray(card.forbidden) && card.forbidden.length === 5)
+    .map(({ card, deck }) => ({
+      id: card.id,
+      word: card.primary.toLocaleUpperCase('tr-TR'),
+      forbidden: card.forbidden!,
+      categoryId: deck.id,
+      categoryName: deck.name,
+    }));
+  return [...base, ...custom];
 }

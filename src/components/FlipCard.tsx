@@ -7,6 +7,8 @@ interface FlipCardProps {
   front: ReactNode;
   back: ReactNode;
   backCategoryLabel?: string;
+  cornerCode?: string;
+  footerLabel?: string;
 }
 
 export function FlipCard({
@@ -15,8 +17,10 @@ export function FlipCard({
   front,
   back,
   backCategoryLabel,
+  cornerCode = '03',
+  footerLabel = 'CASUS · MASA DESTESİ',
 }: FlipCardProps) {
-  const cornerCode = backVariant === 'nsfw' ? '+18' : '03';
+  const resolvedCornerCode = backVariant === 'nsfw' ? '+18' : cornerCode;
   return (
     <div className="flip-stage mx-auto w-full">
       <div className={`flip-inner min-h-[340px] ${flipped ? 'is-flipped' : ''}`}>
@@ -57,7 +61,7 @@ export function FlipCard({
             aria-hidden="true"
             className="pointer-events-none absolute top-6 font-mono-label text-[10px] font-medium tracking-[0.18em] text-[var(--brass)]/80"
           >
-            GİZLİ KART · 03
+            GİZLİ KART · {cornerCode}
           </span>
 
           <div className="relative z-10 w-full">{front}</div>
@@ -89,14 +93,14 @@ export function FlipCard({
               aria-hidden="true"
               className="pointer-events-none absolute top-3 left-3.5 flex items-center gap-1 font-mono-label text-[10px] font-semibold leading-none tracking-tight text-[var(--paper-ink)]/45"
             >
-              <span>{cornerCode}</span>
+              <span>{resolvedCornerCode}</span>
               <span className="text-[7px]">◆</span>
             </div>
             <div
               aria-hidden="true"
               className="pointer-events-none absolute right-3.5 bottom-3 flex rotate-180 items-center gap-1 font-mono-label text-[10px] font-semibold leading-none tracking-tight text-[var(--paper-ink)]/45"
             >
-              <span>{cornerCode}</span>
+              <span>{resolvedCornerCode}</span>
               <span className="text-[7px]">◆</span>
             </div>
 
@@ -111,7 +115,7 @@ export function FlipCard({
             <div className="relative z-10 my-auto py-3">{back}</div>
 
             <div className="relative z-10 border-t border-dashed border-[var(--paper-rule)] pt-2 text-center font-mono-label text-[10.5px] font-medium tracking-wide text-[var(--paper-muted)]">
-              CASUS · MASA DESTESİ
+              {footerLabel}
             </div>
           </div>
         </div>

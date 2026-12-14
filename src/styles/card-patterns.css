@@ -5,6 +5,16 @@
   background-size: 56px 56px;
 }
 
+:root[data-theme='bordeaux'] .surface-table {
+  background-color: #190E11;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23190E11'/%3E%3Cpath d='M32 0 L64 32 L32 64 L0 32 Z' fill='none' stroke='%2328161A' stroke-width='1.5'/%3E%3Cpath d='M0 0 L64 64 M64 0 L0 64' stroke='%23221216' stroke-width='1'/%3E%3Ccircle cx='32' cy='32' r='1.6' fill='%23E0B86A' fill-opacity='0.16'/%3E%3Ccircle cx='0' cy='0' r='1.4' fill='%23E0B86A' fill-opacity='0.13'/%3E%3Ccircle cx='64' cy='0' r='1.4' fill='%23E0B86A' fill-opacity='0.13'/%3E%3Ccircle cx='0' cy='64' r='1.4' fill='%23E0B86A' fill-opacity='0.13'/%3E%3Ccircle cx='64' cy='64' r='1.4' fill='%23E0B86A' fill-opacity='0.13'/%3E%3C/svg%3E");
+}
+
+:root[data-theme='daylight'] .surface-table {
+  background-color: #E8E1D3;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23E8E1D3'/%3E%3Cpath d='M32 0 L64 32 L32 64 L0 32 Z' fill='none' stroke='%23DCD3C0' stroke-width='1.5'/%3E%3Cpath d='M0 0 L64 64 M64 0 L0 64' stroke='%23E1D9C8' stroke-width='1'/%3E%3Ccircle cx='32' cy='32' r='1.6' fill='%239A6B1F' fill-opacity='0.18'/%3E%3Ccircle cx='0' cy='0' r='1.4' fill='%239A6B1F' fill-opacity='0.15'/%3E%3Ccircle cx='64' cy='0' r='1.4' fill='%239A6B1F' fill-opacity='0.15'/%3E%3Ccircle cx='0' cy='64' r='1.4' fill='%239A6B1F' fill-opacity='0.15'/%3E%3Ccircle cx='64' cy='64' r='1.4' fill='%239A6B1F' fill-opacity='0.15'/%3E%3C/svg%3E");
+}
+
 /* 1. Kim Daha Olasıdır? — Yanık kiremit & basamaklı şerit/ok geometrisi */
 .card-frame-kim {
   background-color: #C84B31;
@@ -52,6 +62,27 @@
   background-color: #B3231C;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23B3231C'/%3E%3Cpath d='M-8 8 L8 -8 L16 -8 L-8 16 Z M-8 24 L24 -8 L32 -8 L-8 32 Z M0 40 L40 0 L40 8 L8 40 Z M16 40 L40 16 L40 24 L24 40 Z' fill='%23131516'/%3E%3C/svg%3E");
   background-size: 28px 28px;
+}
+
+/* 8. Ben Hiç Yapmadım — Koyu erik moru & basamaklı domino kare karosu */
+.card-frame-hic {
+  background-color: #6D28D9;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%236D28D9'/%3E%3Crect x='0' y='0' width='22' height='22' fill='%2312101A'/%3E%3Crect x='26' y='26' width='22' height='22' fill='%2312101A'/%3E%3Crect x='6' y='6' width='10' height='10' fill='%236D28D9'/%3E%3Crect x='32' y='32' width='10' height='10' fill='%236D28D9'/%3E%3Ccircle cx='37' cy='11' r='4' fill='%2312101A'/%3E%3Ccircle cx='11' cy='37' r='4' fill='%2312101A'/%3E%3C/svg%3E");
+  background-size: 36px 36px;
+}
+
+/* 9. Doğruluk mu Cesaret mi? — Derin yakut pembe & çapraz kıvılcım daması */
+.card-frame-dc {
+  background-color: #BE185D;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23BE185D'/%3E%3Cpolygon points='24,0 48,24 24,24' fill='%23160D12'/%3E%3Cpolygon points='0,24 24,24 24,48' fill='%23160D12'/%3E%3Cpolygon points='24,24 48,24 48,48' fill='%23160D12' fill-opacity='0.65'/%3E%3Ccircle cx='12' cy='12' r='4.5' fill='%23160D12'/%3E%3C/svg%3E");
+  background-size: 36px 36px;
+}
+
+/* 10. Yakın Kelime — Derin arduvaz mavisi & kesişen ikiz halka mozaiği */
+.card-frame-kelime {
+  background-color: #0369A1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' fill='%230369A1'/%3E%3Ccircle cx='21' cy='28' r='14' fill='none' stroke='%230C141B' stroke-width='5'/%3E%3Ccircle cx='35' cy='28' r='14' fill='none' stroke='%230C141B' stroke-width='5'/%3E%3Ccircle cx='0' cy='0' r='6' fill='%230C141B'/%3E%3Ccircle cx='56' cy='0' r='6' fill='%230C141B'/%3E%3Ccircle cx='0' cy='56' r='6' fill='%230C141B'/%3E%3Ccircle cx='56' cy='56' r='6' fill='%230C141B'/%3E%3C/svg%3E");
+  background-size: 42px 42px;
 }
 
 /* 3D Kart Çevirme Sahnesi */
