@@ -57,13 +57,13 @@ export function HomePage() {
           <div>
             <div className="mb-2.5 flex items-center gap-2 font-mono-label text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--brass)]">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--brass)]" aria-hidden="true" />
-              <span>MASA BASKISI · 8 OYUN</span>
+              <span>MASA BASKISI · 7 OYUN</span>
             </div>
             <h1 className="font-display text-[36px] leading-[1.03] font-medium tracking-[-0.025em] text-[var(--text-primary)] sm:text-[46px]">
               Kanka Sıkıldım
             </h1>
             <p className="mt-3 max-w-[32ch] text-sm leading-relaxed text-[var(--text-secondary)]">
-              Tek telefondan, masadaki herkesle oynanan sekiz parti oyunu.
+              Tek telefondan, masadaki herkesle oynanan yedi parti oyunu.
             </p>
           </div>
 

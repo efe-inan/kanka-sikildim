@@ -5,7 +5,6 @@ export type GameId =
   | 'yasakli-kelime'
   | 'iki-dogru-bir-yalan'
   | 'ben-hic-yapmadim'
-  | 'dogruluk-cesaret'
   | 'yakin-kelime';
 
 export interface Player {

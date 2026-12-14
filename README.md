@@ -1,6 +1,6 @@
 # Kanka Sıkıldım
 
-Arkadaş ortamında, tek bir telefon veya cihaz üzerinden oynanan sekiz Türkçe parti oyunu.
+Arkadaş ortamında, tek bir telefon veya cihaz üzerinden oynanan yedi Türkçe parti oyunu.
 
 Backend yok, hesap açma yok — her şey tarayıcıda çalışır; oyuncu isimleri, ayarlar, kategori seçimleri ve özel desteler `localStorage` üzerinde saklanır. PWA desteği sayesinde ana ekrana eklenip çevrimdışı da oynanabilir.
 
@@ -8,8 +8,8 @@ Backend yok, hesap açma yok — her şey tarayıcıda çalışır; oyuncu isiml
 
 ## Özellikler
 
-- **8 Parti Oyunu, 1.520 Oyun Kartı + 50 Ceza Kartı:** Günlük Türkçe konuşma dilinde hazırlanmış özgün içerik havuzları.
-- **Kendi Desteni Oluştur (`Özel Deste`):** Her oyunun kendi formatına göre (`tek metin`, `tabu 1+5 kelime`, `doğruluk/cesaret`, `yakın kelime çifti`) özel deste ekleyip standart destelerle karıştırarak oynama.
+- **7 Parti Oyunu, 1.370 Oyun Kartı + 50 Ceza Kartı:** Günlük Türkçe konuşma dilinde hazırlanmış özgün içerik havuzları.
+- **Kendi Desteni Oluştur (`Özel Deste`):** Her oyunun kendi formatına göre (`tek metin`, `tabu 1+5 kelime`, `yakın kelime çifti`) özel deste ekleyip standart destelerle karıştırarak oynama.
 - **Ortak Oyuncu Havuzu ve Sıra Yönetimi:** İsimler bir kere eklenir, tüm oyunlarda paylaşılır ve yukarı/aşağı oklarıyla oturuş sırasına göre dizilebilir. Aktif oyun sırasında liste kilitlenir.
 - **3 Masa Teması:** Ayarlardan **Kulüp** (şişe yeşili-mürekkep), **Meyhane** (bordo) ve **Gündüz** (açık parşömen kâğıt) temaları arasında tek tıkla geçiş.
 - **Kararsızım, Oyun Seç:** Ana sayfada masadaki kişi sayısına uyan oyunlardan rastgele birini seçip doğrudan başlatır.
@@ -29,8 +29,7 @@ Backend yok, hesap açma yok — her şey tarayıcıda çalışır; oyuncu isiml
 | **04** | **Yasaklı Kelime** | 4+ | 8 deste · 280 kart | İki takım halinde hedef puan veya tur sayısına oynanır. Tur başına 3 pas hakkı vardır; yasak kelimeye basan -1 alır. |
 | **05** | **İki Doğru Bir Yalan** | 3+ | 8 deste · 160 konu | Anlatıcı verilen konuda 2 doğru 1 yalan söyler. Grup bilirse grup +1 ve anlatıcıya ceza; kandırırsa anlatıcıya +1 puan yazılır. |
 | **06** | **Ben Hiç Yapmadım** | 2+ | 6 deste · 150 kart | Herkes 5 parmakla başlar; ekrandaki itirafı yapanlar parmak indirir, 5 parmağı bitenlere ceza kesilir. |
-| **07** | **Doğruluk mu Cesaret mi?** | 2+ | 5 deste · 150 kart | Sıradaki (veya rastgele seçilen) oyuncu Doğruluk ya da Cesaret seçer; yapmayan ceza adisyonunu öder. |
-| **08** | **Yakın Kelime** | 3–12 | 6 deste · 150 çift | Herkese aynı kelime, aradaki 1–2 kişiye yakın başka bir kelime gelir; kimse casus olduğunu bilmeden tek kelime ipucuyla yakalar. |
+| **07** | **Yakın Kelime** | 3–12 | 6 deste · 150 çift | Herkese aynı kelime, aradaki 1–2 kişiye yakın başka bir kelime gelir; kimse casus olduğunu bilmeden tek kelime ipucuyla yakalar. |
 
 ---
 
@@ -58,7 +57,7 @@ Tüm kart ve soru havuzları `src/data/<oyun>/<kategori>.json` dosyalarında tut
 
 ```text
 src/data/
-├── games.ts                   # 8 oyun tanımı, kurallar ve kategori meta verileri
+├── games.ts                   # 7 oyun tanımı, kurallar ve kategori meta verileri
 ├── penalties.json             # 50 alkolsüz ceza kartı (görev, itiraf, taklit, mesaj, sosyal)
 ├── collectCategoryItems.ts    # Ortak kategori ve özel deste birleştirici yardımcı
 ├── kim-daha-olasidir/*.json   # { id, text }[]
@@ -67,7 +66,6 @@ src/data/
 ├── yasakli-kelime/*.json      # { id, word, forbidden: string[5] }[]
 ├── iki-dogru-bir-yalan/*.json # { id, topic }[]
 ├── ben-hic-yapmadim/*.json    # { id, text }[]
-├── dogruluk-cesaret/*.json    # { id, type: 'truth' | 'dare', text }[]
 └── yakin-kelime/*.json        # { id, civilian, spy }[]
 ```
 

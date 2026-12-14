@@ -19,7 +19,6 @@ const CARD_PLACEHOLDER: Record<GameId, string> = {
   'yasakli-kelime': 'Ana kelime (ör. KANTİN)',
   'iki-dogru-bir-yalan': 'Örn: Geçen yaz tatilinde başıma gelen bir olay',
   'ben-hic-yapmadim': 'Örn: Ben hiç arkadaşımın mesajını gizlice okumadım.',
-  'dogruluk-cesaret': 'Örn: En son kime yalan söyledin?',
   'yakin-kelime': 'Sivil kelimesi (ör. Kahve)',
 };
 
@@ -43,7 +42,6 @@ export function CustomDeckModal({
   const [deckName, setDeckName] = useState('');
   const [primary, setPrimary] = useState('');
   const [secondary, setSecondary] = useState('');
-  const [dcType, setDcType] = useState<'truth' | 'dare'>('truth');
   const [forbidden, setForbidden] = useState<string[]>(EMPTY_FORBIDDEN);
   const [error, setError] = useState<string | null>(null);
 
@@ -53,7 +51,6 @@ export function CustomDeckModal({
     setDeckName('');
     setPrimary('');
     setSecondary('');
-    setDcType('truth');
     setForbidden(EMPTY_FORBIDDEN);
     setError(null);
   }, [open, initialDeckId]);
@@ -72,7 +69,6 @@ export function CustomDeckModal({
     : null;
 
   const isTaboo = game.id === 'yasakli-kelime';
-  const isTruthDare = game.id === 'dogruluk-cesaret';
   const isCloseWord = game.id === 'yakin-kelime';
 
   const handleCreateDeck = (e: FormEvent) => {
@@ -93,7 +89,6 @@ export function CustomDeckModal({
     if (!activeDeck) return;
     const res = addCustomCard(activeDeck.id, {
       primary,
-      ...(isTruthDare ? { secondary: dcType } : {}),
       ...(isCloseWord ? { secondary } : {}),
       ...(isTaboo ? { forbidden } : {}),
     });
@@ -193,28 +188,6 @@ export function CustomDeckModal({
               ) : (
                 <>
                   <form onSubmit={handleAddCard} className="space-y-2.5">
-                    {isTruthDare && (
-                      <div className="grid grid-cols-2 gap-2">
-                        {(['truth', 'dare'] as const).map((mode) => (
-                          <button
-                            key={mode}
-                            type="button"
-                            onClick={() => {
-                              playTapFeedback(settings.soundEnabled, settings.vibrationEnabled);
-                              setDcType(mode);
-                            }}
-                            className={`tactile h-9 rounded-[var(--radius-sm)] border text-xs font-medium ${
-                              dcType === mode
-                                ? 'border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-base)]'
-                                : 'border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]'
-                            }`}
-                          >
-                            {mode === 'truth' ? 'Doğruluk' : 'Cesaret'}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-
                     <label
                       htmlFor="custom-card-primary"
                       className="block text-xs font-medium text-[var(--text-secondary)]"
@@ -328,11 +301,6 @@ export function CustomDeckModal({
                         {activeDeck.cards.map((card) => (
                           <li key={card.id} className="flex items-start justify-between gap-2 py-2.5">
                             <div className="min-w-0 flex-1">
-                              {isTruthDare && (
-                                <span className="mr-1.5 inline-block rounded-[var(--radius-xs)] bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono-label text-[10px] text-[var(--brass)]">
-                                  {card.secondary === 'dare' ? 'Cesaret' : 'Doğruluk'}
-                                </span>
-                              )}
                               <span className="text-sm font-medium text-[var(--text-primary)] break-words">
                                 {isCloseWord && card.secondary
                                   ? `${card.primary} / ${card.secondary}`

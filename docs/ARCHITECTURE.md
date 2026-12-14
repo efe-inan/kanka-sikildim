@@ -1,7 +1,7 @@
 # Kanka Sıkıldım — Mimari ve Tasarım Belgesi
 
 ## 1. Genel Bakış
-**Kanka Sıkıldım**, arkadaş ortamında tek bir telefon veya cihaz üzerinden, sunucusuz (tamamen tarayıcıda) oynanan 8 Türkçe parti oyunundan oluşan bir web uygulamasıdır. Tüm oyun verileri, oyuncu listesi, özel desteler ve kullanıcı tercihleri istemci tarafında yaşar; backend, kullanıcı hesabı veya uzak veritabanı yoktur.
+**Kanka Sıkıldım**, arkadaş ortamında tek bir telefon veya cihaz üzerinden, sunucusuz (tamamen tarayıcıda) oynanan 7 Türkçe parti oyunundan oluşan bir web uygulamasıdır. Tüm oyun verileri, oyuncu listesi, özel desteler ve kullanıcı tercihleri istemci tarafında yaşar; backend, kullanıcı hesabı veya uzak veritabanı yoktur.
 
 ## 2. Teknoloji Yığını, Yönlendirme ve PWA
 - **Çatı:** React 19 (`react`, `react-dom`) + TypeScript (`~5.7.0`)
@@ -34,24 +34,23 @@
   - `club`: Şişe yeşili-mürekkep (`#0D1112`), pirinç (`#CFA95E`), kemik kâğıdı (`#F6F0E4`).
   - `bordeaux`: Bordo meyhane (`#150C0E`), sıcak altın pirinç (`#E0B86A`).
   - `daylight`: Gündüz parşömen kâğıdı (`#EFE9DD`), koyu mürekkep metin (`#171614`), antika pirinç (`#9A6B1F`).
-- **Geometrik Baskı Yüzeyleri (`src/styles/card-patterns.css`)**: Masa dokusu (`.surface-table`) her tema için uyarlanmış baklava kafesi SVG deseni içerir; 8 oyun + `nsfw` + `penalty` için 10 ayrı geometrik kart çerçevesi `GameCard.tsx` `FRAME_CLASS` üzerinden paylaşılır.
+- **Geometrik Baskı Yüzeyleri (`src/styles/card-patterns.css`)**: Masa dokusu (`.surface-table`) her tema için uyarlanmış baklava kafesi SVG deseni içerir; 7 oyun + `nsfw` + `penalty` için 9 ayrı geometrik kart çerçevesi `GameCard.tsx` `FRAME_CLASS` üzerinden paylaşılır.
 - **Kart ve Özel Deste Bileşenleri**:
-  - `src/components/GameCard.tsx`: Deste yığını, geometrik dış çerçeve, yan bilet koçanı çentikleri, sol üst ve ters sağ alt köşe indeksleri (`01 ◆`..`08 ◆`, `+18 ◆`, `CZ ◆`), yuvarlak kategori etiketi ve alt şerit.
-  - `src/components/FlipCard.tsx`: `cornerCode` ve `footerLabel` prop'larıyla hem `CasusGame` (`03`) hem `YakinKelimeGame` (`08`) tarafından paylaşılan çift yönlü gizli kart.
-  - `src/components/CustomDeckModal.tsx` & `src/components/CategoryPicker.tsx`: Oyun tipine göre uyarlanan (`yasakli-kelime`, `dogruluk-cesaret`, `yakin-kelime`, tek metinli oyunlar) özel deste/kart oluşturucu.
-- **Ana Sayfa (`src/pages/HomePage.tsx`)**: Masaüstünde sol sabit kulüp masası + yelpaze 3'lü deste önizlemesi, sağda `"Kararsızım, oyun seç"` rastgele seçici ve 2 kart yığınlı mini deste ikonlu 8 oyun listesi; mobilde 3 kartlı mini yelpaze ve altta `Oyuncular` / `Ceza: ...` / `Ayarlar` başparmak kontrol çubuğu.
+  - `src/components/GameCard.tsx`: Deste yığını, geometrik dış çerçeve, yan bilet koçanı çentikleri, sol üst ve ters sağ alt köşe indeksleri (`01 ◆`..`07 ◆`, `+18 ◆`, `CZ ◆`), yuvarlak kategori etiketi ve alt şerit.
+  - `src/components/FlipCard.tsx`: `cornerCode` ve `footerLabel` prop'larıyla hem `CasusGame` (`03`) hem `YakinKelimeGame` (`07`) tarafından paylaşılan çift yönlü gizli kart.
+  - `src/components/CustomDeckModal.tsx` & `src/components/CategoryPicker.tsx`: Oyun tipine göre uyarlanan (`yasakli-kelime`, `yakin-kelime`, tek metinli oyunlar) özel deste/kart oluşturucu.
+- **Ana Sayfa (`src/pages/HomePage.tsx`)**: Masaüstünde sol sabit kulüp masası + yelpaze 3'lü deste önizlemesi, sağda `"Kararsızım, oyun seç"` rastgele seçici ve 2 kart yığınlı mini deste ikonlu 7 oyun listesi; mobilde 3 kartlı mini yelpaze ve altta `Oyuncular` / `Ceza: ...` / `Ayarlar` başparmak kontrol çubuğu.
 
 ## 6. Veri Sözleşmeleri ve Oyun Modülleri
 Tüm yerleşik oyun verileri `src/data/<oyun>/<kategori>.json` dosyalarında tutulur; `src/data/collectCategoryItems.ts` hem yerleşik kategorileri hem `CustomDeck` kartlarını birleştirir.
 
-- **JSON Şemaları (1.520 yerleşik oyun kartı + 50 ceza kartı):**
+- **JSON Şemaları (1.370 yerleşik oyun kartı + 50 ceza kartı):**
   - `kim-daha-olasidir`: `{ id, text }[]` (7 kategori, 245 soru)
   - `kategori-bombasi`: `{ id, topic }[]` (7 kategori, 210 konu)
   - `casus`: `{ id, location }[]` (7 kategori, 175 mekan/durum)
   - `yasakli-kelime`: `{ id, word, forbidden: string[5] }[]` (8 kategori, 280 kart)
   - `iki-dogru-bir-yalan`: `{ id, topic }[]` (8 kategori, 160 konu)
   - `ben-hic-yapmadim`: `{ id, text }[]` (6 kategori, 150 kart)
-  - `dogruluk-cesaret`: `{ id, type: 'truth' | 'dare', text }[]` (5 kategori, 150 kart)
   - `yakin-kelime`: `{ id, civilian, spy }[]` (6 kategori, 150 çift)
   - `penalties.json`: `{ id, text, tag: 'görev' | 'itiraf' | 'taklit' | 'mesaj' | 'sosyal' }[]` (50 kart)
 
@@ -62,5 +61,4 @@ Tüm yerleşik oyun verileri `src/data/<oyun>/<kategori>.json` dosyalarında tut
   4. **04 — Yasaklı Kelime (`YasakliKelimeGame.tsx`)**: Min. 4 oyuncu (2 takım). Hedef puan / tur sayısı modu, 3 pas hakkı, `bothPlayedEqualTurns` eşit tur uzatması, `"Beraberlik uzatması"` rozeti ve `isPausedByModal` sayaç duraklatması.
   5. **05 — İki Doğru Bir Yalan (`IkiDogruBirYalanGame.tsx`)**: Min. 3 oyuncu. Sırayla konu seçimi (`deck.remaining` görünür) → "Yalanı açıklamaya geç" → grup bilirse `groupScore +1` ve anlatıcıya ceza, kandırırsa anlatıcıya `+1`.
   6. **06 — Ben Hiç Yapmadım (`BenHicYapmadimGame.tsx`)**: Min. 2 oyuncu. 5 parmak can sistemi, geri alınabilir parmak dokunuşu, 0'a düşenlere/yapanlara ceza ve sıralama ekranı.
-  7. **07 — Doğruluk mu Cesaret mi? (`DogrulukCesaretGame.tsx`)**: Min. 2 oyuncu. Sırayla veya rastgele oyuncu seçimi, ayrı `truth` / `dare` desteleri, pas geçince ceza ve `D / C` skor tablosu.
-  8. **08 — Yakın Kelime (`YakinKelimeGame.tsx`)**: 3–12 oyuncu, 1 veya 2 yakın kelimeli oyuncu. `FlipCard` üzerinde rolünü belli etmeden kelime gösterimi, karışık ipucu sırası, eleme açıklaması ve finalde iki kelimenin açılması.
+  7. **07 — Yakın Kelime (`YakinKelimeGame.tsx`)**: 3–12 oyuncu, 1 veya 2 yakın kelimeli oyuncu. `FlipCard` üzerinde rolünü belli etmeden kelime gösterimi, karışık ipucu sırası, eleme açıklaması ve finalde iki kelimenin açılması.

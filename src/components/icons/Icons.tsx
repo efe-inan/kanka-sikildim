@@ -282,14 +282,6 @@ export function HandIcon(props: IconProps) {
   );
 }
 
-export function FlameIcon(props: IconProps) {
-  return (
-    <BaseIcon {...props}>
-      <path d="M12 3.5c1.5 2.4 4.8 4.8 4.8 9a4.8 4.8 0 0 1-9.6 0c0-2.1 1-4.1 2.1-5.4.1 1.4.9 2.3 1.9 2.6-.3-2.2.2-4.3.8-6.2Z" />
-    </BaseIcon>
-  );
-}
-
 export function WordsIcon(props: IconProps) {
   return (
     <BaseIcon {...props}>
@@ -313,8 +305,6 @@ export function GameIcon({ gameId, size = 18 }: { gameId: GameId; size?: number 
       return <MaskIcon size={size} />;
     case 'ben-hic-yapmadim':
       return <HandIcon size={size} />;
-    case 'dogruluk-cesaret':
-      return <FlameIcon size={size} />;
     case 'yakin-kelime':
       return <WordsIcon size={size} />;
   }

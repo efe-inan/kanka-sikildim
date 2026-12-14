@@ -9,7 +9,6 @@ export type CardVariant =
   | 'yasak'
   | 'yalan'
   | 'hic'
-  | 'dc'
   | 'kelime'
   | 'nsfw'
   | 'penalty';
@@ -21,7 +20,6 @@ export const GAME_TO_CARD_VARIANT: Record<GameId, CardVariant> = {
   'yasakli-kelime': 'yasak',
   'iki-dogru-bir-yalan': 'yalan',
   'ben-hic-yapmadim': 'hic',
-  'dogruluk-cesaret': 'dc',
   'yakin-kelime': 'kelime',
 };
 
@@ -32,7 +30,6 @@ export const FRAME_CLASS: Record<CardVariant, string> = {
   yasak: 'card-frame-yasak',
   yalan: 'card-frame-yalan',
   hic: 'card-frame-hic',
-  dc: 'card-frame-dc',
   kelime: 'card-frame-kelime',
   nsfw: 'card-frame-nsfw',
   penalty: 'card-frame-penalty',
@@ -45,8 +42,7 @@ const VARIANT_CODE: Record<CardVariant, string> = {
   yasak: '04',
   yalan: '05',
   hic: '06',
-  dc: '07',
-  kelime: '08',
+  kelime: '07',
   nsfw: '+18',
   penalty: 'CZ',
 };

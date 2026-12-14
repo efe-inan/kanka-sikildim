@@ -30,9 +30,6 @@ const IkiDogruBirYalanGame = lazy(() =>
 const BenHicYapmadimGame = lazy(() =>
   import('../games/BenHicYapmadimGame').then((m) => ({ default: m.BenHicYapmadimGame }))
 );
-const DogrulukCesaretGame = lazy(() =>
-  import('../games/DogrulukCesaretGame').then((m) => ({ default: m.DogrulukCesaretGame }))
-);
 const YakinKelimeGame = lazy(() =>
   import('../games/YakinKelimeGame').then((m) => ({ default: m.YakinKelimeGame }))
 );
@@ -215,7 +212,6 @@ export function GameFlowPage() {
         )}
         {game.id === 'iki-dogru-bir-yalan' && <IkiDogruBirYalanGame {...commonProps} />}
         {game.id === 'ben-hic-yapmadim' && <BenHicYapmadimGame {...commonProps} />}
-        {game.id === 'dogruluk-cesaret' && <DogrulukCesaretGame {...commonProps} />}
         {game.id === 'yakin-kelime' && <YakinKelimeGame {...commonProps} />}
       </Suspense>
     );

@@ -214,7 +214,7 @@ export function YakinKelimeGame({
             flipped={cardState === 'revealed'}
             backVariant={backVariant}
             backCategoryLabel={activePair?.categoryName}
-            cornerCode="08"
+            cornerCode="07"
             footerLabel="YAKIN KELİME · MASA DESTESİ"
             front={
               <div className="space-y-3">

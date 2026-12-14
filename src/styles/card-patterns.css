@@ -71,14 +71,7 @@
   background-size: 36px 36px;
 }
 
-/* 9. Doğruluk mu Cesaret mi? — Derin yakut pembe & çapraz kıvılcım daması */
-.card-frame-dc {
-  background-color: #BE185D;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23BE185D'/%3E%3Cpolygon points='24,0 48,24 24,24' fill='%23160D12'/%3E%3Cpolygon points='0,24 24,24 24,48' fill='%23160D12'/%3E%3Cpolygon points='24,24 48,24 48,48' fill='%23160D12' fill-opacity='0.65'/%3E%3Ccircle cx='12' cy='12' r='4.5' fill='%23160D12'/%3E%3C/svg%3E");
-  background-size: 36px 36px;
-}
-
-/* 10. Yakın Kelime — Derin arduvaz mavisi & kesişen ikiz halka mozaiği */
+/* 9. Yakın Kelime — Derin arduvaz mavisi & kesişen ikiz halka mozaiği */
 .card-frame-kelime {
   background-color: #0369A1;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' fill='%230369A1'/%3E%3Ccircle cx='21' cy='28' r='14' fill='none' stroke='%230C141B' stroke-width='5'/%3E%3Ccircle cx='35' cy='28' r='14' fill='none' stroke='%230C141B' stroke-width='5'/%3E%3Ccircle cx='0' cy='0' r='6' fill='%230C141B'/%3E%3Ccircle cx='56' cy='0' r='6' fill='%230C141B'/%3E%3Ccircle cx='0' cy='56' r='6' fill='%230C141B'/%3E%3Ccircle cx='56' cy='56' r='6' fill='%230C141B'/%3E%3C/svg%3E");
